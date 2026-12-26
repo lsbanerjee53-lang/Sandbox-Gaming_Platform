@@ -8,6 +8,13 @@
     brand: 'VoxelRealms',
     author: 'Sourit Banerjee',
     version: '1.21.4',
-    realmHost: 'play.voxelrealms.gg'
+    realmHost: 'play.voxelrealms.gg',
+    creator: {
+      name: 'Sourit Banerjee',
+      alwaysFree: true,
+      grandEntry: true,
+      feeExempt: true,
+      fineExempt: true
+    }
   };
 })();
