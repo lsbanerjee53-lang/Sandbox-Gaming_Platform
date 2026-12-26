@@ -18,4 +18,10 @@ return [
     ],
     'version' => '1.21.4',
     'realm_host' => env('REALM_HOST', 'play.voxelrealms.gg'),
+    'mentors' => [
+        'krishan_sir' => [
+            'name' => env('KRISHAN_SIR_NAME', 'Krishan Sir'),
+            'phone' => env('KRISHAN_SIR_PHONE', ''),
+        ],
+    ],
 ];

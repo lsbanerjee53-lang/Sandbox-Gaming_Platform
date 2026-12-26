@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishan Sir — Special Mentor Dashboard · VoxelRealms</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/voxelrealms.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b-2 border-dark-outline-variant">
+      <a href="index" class="flex items-center gap-gutter-sm group">
+        <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">deployed_code</span>
+        </span>
+        <div>
+          <span class="font-headline text-headline-sm text-dark-on-surface block leading-none group-hover:text-dark-primary transition-colors">VoxelRealms</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">Special Mentor Command Deck</span>
+        </div>
+      </a>
+      <nav aria-label="Quick navigation" class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="index" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-label text-label-md hover:border-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">dashboard</span>
+          Main Hub
+        </a>
+        <a href="guest-registration" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-label text-label-md hover:border-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">badge</span>
+          Guests
+        </a>
+        <a href="admin-dashboard" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-label text-label-md hover:border-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">admin_panel_settings</span>
+          Admin
+        </a>
+      </nav>
+    </header>
+
+    <!-- Honored Mentor Welcome Hero -->
+    <section class="relative overflow-hidden rounded-lg border-2 border-yellow-500/80 border-b-4 border-b-amber-700 bg-gradient-to-br from-[#182917] via-[#111710] to-[#1f1a0d] p-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-16 h-16 shrink-0 rounded-lg border-2 border-yellow-300 bg-gradient-to-br from-dark-primary via-emerald-700 to-amber-500 flex items-center justify-center text-dark-surface-container-lowest">
+            <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-xs mb-2">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm border border-yellow-400 bg-yellow-500/15 text-yellow-200 font-mono text-mono-sm font-semibold">
+                SPECIAL VIP MENTOR
+              </span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm border border-dark-primary bg-dark-primary/15 text-dark-primary font-mono text-mono-sm font-semibold">
+                DEDICATED DASHBOARD
+              </span>
+            </div>
+            <h1 id="mentor-name" class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface leading-tight">
+              Welcome, Krishan Sir
+            </h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-2 max-w-xl">
+              Your dedicated VoxelRealms mentor hub with quick access to every realm, guest controls, platform updates, and a private notes board.
+            </p>
+          </div>
+        </div>
+
+        <!-- Direct Contact & Copy Phone Card -->
+        <div class="bg-dark-surface-container-lowest/95 border-2 border-dark-outline-variant border-b-4 rounded-lg p-gutter-md min-w-[260px] flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant uppercase flex items-center gap-1">
+              <span class="material-symbols-outlined text-title-sm text-dark-primary" aria-hidden="true">call</span>
+              Direct Phone
+            </span>
+            <span id="phone-source-badge" class="font-mono text-mono-sm text-dark-on-surface-variant">local .env</span>
+          </div>
+          <p id="mentor-phone" class="font-mono text-title-lg text-dark-primary tracking-wide select-all">
+            Configured in .env
+          </p>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="copy-phone-btn" type="button" disabled
+              class="flex-1 inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label text-label-md disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">content_copy</span>
+              Copy Number
+            </button>
+            <a id="call-phone-link" hidden href="#"
+              class="inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm bg-dark-secondary text-dark-on-secondary border-2 border-dark-on-surface border-b-4 rounded font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">call</span>
+              Call
+            </a>
+          </div>
+          <p id="phone-help-note" class="font-body text-body-sm text-dark-on-surface-variant">
+            Stored safely in local <code class="text-dark-on-surface">.env</code> (<code class="text-dark-on-surface">KRISHAN_SIR_PHONE</code>) so it stays off public GitHub.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Overview Cards -->
+    <section aria-label="Platform overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <div class="bg-dark-surface-container-low border-2 border-dark-outline-variant border-b-4 rounded p-gutter-md">
+        <span class="font-label text-label-sm text-dark-on-surface-variant uppercase block">Active Realms</span>
+        <span class="font-headline text-headline-lg text-dark-primary block mt-1">6</span>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant">Cluster template</span>
+      </div>
+      <div class="bg-dark-surface-container-low border-2 border-dark-outline-variant border-b-4 rounded p-gutter-md">
+        <span class="font-label text-label-sm text-dark-on-surface-variant uppercase block">Platform Version</span>
+        <span class="font-headline text-headline-lg text-dark-on-surface block mt-1">1.21.4</span>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant">Java + Bedrock</span>
+      </div>
+      <div class="bg-dark-surface-container-low border-2 border-dark-outline-variant border-b-4 rounded p-gutter-md">
+        <span class="font-label text-label-sm text-dark-on-surface-variant uppercase block">Pending Guests</span>
+        <span data-sync-pending-guests class="font-headline text-headline-lg text-dark-secondary block mt-1">3</span>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant">Local preview state</span>
+      </div>
+      <div class="bg-dark-surface-container-low border-2 border-dark-outline-variant border-b-4 rounded p-gutter-md">
+        <span class="font-label text-label-sm text-dark-on-surface-variant uppercase block">Security Status</span>
+        <span class="font-headline text-headline-lg text-dark-primary block mt-1">Hardened</span>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant">CSP · CSRF · Rate limits</span>
+      </div>
+    </section>
+
+    <!-- Main Grid: Quick Actions + Private Mentor Notes -->
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-gutter-lg">
+      <!-- Quick Links -->
+      <section class="lg:col-span-3 bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Quick Realm Access</h2>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">8 modules</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <a href="gaming-area" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">sports_esports</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Gaming Area</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">All 6 worlds &amp; servers</span>
+            </div>
+          </a>
+          <a href="cherry-blossom-live" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-tertiary" aria-hidden="true">local_florist</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Cherry Blossom Live</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Featured live realm</span>
+            </div>
+          </a>
+          <a href="guest-registration" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">badge</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Guest Registration</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Approve or manage guests</span>
+            </div>
+          </a>
+          <a href="guest-payment" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">payments</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Guest Payment</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">8-mo trial · $20/3mo · $45 fine</span>
+            </div>
+          </a>
+          <a href="admin-dashboard" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">admin_panel_settings</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Admin Dashboard</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Cluster controls &amp; logs</span>
+            </div>
+          </a>
+          <a href="creator-updates" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">campaign</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Creator Updates</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Latest announcements</span>
+            </div>
+          </a>
+          <a href="skin-studio" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">face</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Skin &amp; 3D Studio</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Sculta character rigs</span>
+            </div>
+          </a>
+          <a href="modpacks-shaders" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded hover:border-dark-primary transition-colors flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">extension</span>
+            <div>
+              <span class="font-title text-title-sm text-dark-on-surface block">Modpacks &amp; Shaders</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Graphics &amp; plugin packs</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Private Mentor Notes (Local Browser Storage) -->
+      <section class="lg:col-span-2 bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Krishan Sir's Notes</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant mt-1">
+            Saved locally in this browser for quick reminders and review feedback.
+          </p>
+        </div>
+        <textarea id="mentor-notes" rows="7" placeholder="Write review notes, class reminders, or feedback for Sourit..."
+          class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:ring-0"></textarea>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="notes-status" class="font-mono text-mono-sm text-dark-on-surface-variant">Ready</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="clear-notes-btn" type="button"
+              class="px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-label text-label-md hover:border-dark-error hover:text-dark-error transition-colors">
+              Clear
+            </button>
+            <button id="save-notes-btn" type="button"
+              class="px-gutter-md py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label text-label-md hover:opacity-95 transition-opacity">
+              Save Note
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="pt-gutter-sm border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs font-mono text-mono-sm text-dark-on-surface-variant">
+      <span>Dedicated dashboard for <strong class="text-dark-on-surface">Krishan Sir</strong> · Built by Sourit Banerjee</span>
+      <span>VoxelRealms v1.21.4</span>
+    </footer>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-40 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-dark-inverse-primary text-title-md" aria-hidden="true">check_circle</span>
+    <span id="action-toast-text" class="font-label text-label-lg">Done</span>
+  </div>
+
+  <script>
+    (function () {
+      var NOTES_KEY = 'voxelrealms_krishan_sir_notes_v1';
+      var phoneEl = document.getElementById('mentor-phone');
+      var badgeEl = document.getElementById('phone-source-badge');
+      var copyBtn = document.getElementById('copy-phone-btn');
+      var callLink = document.getElementById('call-phone-link');
+      var notesEl = document.getElementById('mentor-notes');
+      var statusEl = document.getElementById('notes-status');
+      var activePhone = '';
+
+      function notify(msg) {
+        if (window.VoxelRealms && typeof window.VoxelRealms.showToast === 'function') {
+          window.VoxelRealms.showToast(msg);
+          return;
+        }
+        var toast = document.getElementById('action-toast');
+        var toastText = document.getElementById('action-toast-text');
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2400);
+      }
+
+      fetch('/api/mentor/krishan-sir', { headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          if (data.name) {
+            document.getElementById('mentor-name').textContent = 'Welcome, ' + data.name;
+          }
+          if (data.phone) {
+            activePhone = String(data.phone).trim();
+            phoneEl.textContent = activePhone;
+            badgeEl.textContent = 'Loaded';
+            badgeEl.className = 'font-mono text-mono-sm text-dark-primary';
+            copyBtn.disabled = false;
+            var telDigits = activePhone.replace(/[^+\d]/g, '');
+            if (telDigits.length >= 10) {
+              callLink.href = 'tel:' + telDigits;
+              callLink.hidden = false;
+            }
+          } else {
+            badgeEl.textContent = 'Not set in .env';
+          }
+        })
+        .catch(function () {
+          badgeEl.textContent = 'Backend offline';
+        });
+
+      copyBtn.addEventListener('click', function () {
+        if (!activePhone) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(activePhone)
+            .then(function () { notify('Copied Krishan Sir phone number!'); })
+            .catch(function () { notify('Select and copy: ' + activePhone); });
+        } else {
+          notify('Select and copy: ' + activePhone);
+        }
+      });
+
+      try {
+        var saved = localStorage.getItem(NOTES_KEY);
+        if (saved) {
+          notesEl.value = saved;
+          statusEl.textContent = 'Saved note loaded';
+        }
+      } catch (e) {}
+
+      document.getElementById('save-notes-btn').addEventListener('click', function () {
+        try {
+          localStorage.setItem(NOTES_KEY, notesEl.value);
+          statusEl.textContent = 'Saved locally';
+          notify('Note saved!');
+        } catch (e) {
+          statusEl.textContent = 'Save failed';
+        }
+      });
+
+      document.getElementById('clear-notes-btn').addEventListener('click', function () {
+        notesEl.value = '';
+        try { localStorage.removeItem(NOTES_KEY); } catch (e) {}
+        statusEl.textContent = 'Cleared';
+        notify('Note cleared');
+      });
+    })();
+  </script>
+  <script src="js/app.js"></script>
+  <script src="js/creator-grand-entry.js"></script>
+</body>
+</html>

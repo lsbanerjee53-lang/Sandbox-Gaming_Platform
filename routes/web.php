@@ -13,11 +13,19 @@ $pages = [
     '/gaming-area' => 'gaming-area',
     '/guest-payment' => 'guest-payment',
     '/guest-registration' => 'guest-registration',
+    '/krishan-sir-dashboard' => 'krishan-sir-dashboard',
     '/modpacks-shaders' => 'modpacks-shaders',
     '/skin-studio' => 'skin-studio',
     '/user-profile' => 'user-profile',
     '/weather-time' => 'weather-time',
 ];
+
+Route::get('/api/mentor/krishan-sir', function () {
+    return response()->json([
+        'name' => (string) config('app.mentors.krishan_sir.name', 'Krishan Sir'),
+        'phone' => (string) config('app.mentors.krishan_sir.phone', ''),
+    ])->header('Cache-Control', 'no-store, private');
+})->middleware('throttle:20,1');
 
 Route::prefix('api/guest/payment')->group(function () {
     Route::get('/plan', [GuestPaymentController::class, 'plan'])->middleware('throttle:20,1');
