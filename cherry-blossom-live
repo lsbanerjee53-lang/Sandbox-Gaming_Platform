@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cherry Blossom Kingdom — Live Play — Voxel Sandbox Gaming Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/voxelrealms.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <!-- Full-Viewport Console Gameplay Frame -->
+  <div class="relative min-h-screen flex flex-col justify-between overflow-hidden bg-dark-surface">
+
+    <!-- First-Person World Viewport Backdrop -->
+    <img src="images/cherry_first_person_view.jpg" alt="First-person view entering Cherry Blossom Kingdom along a lantern-lit cobblestone path toward the sakura pagoda" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="4bfa90fa35a3120e===../../images/cherry_first_person_view.jpg">
+
+    <!-- Top Console HUD Bar -->
+    <header class="relative z-10 p-gutter-md lg:p-gutter-lg flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-md">
+      <!-- Left: World Telemetry & Exit -->
+      <div class="flex flex-wrap items-center gap-gutter-sm bg-dark-surface-container-lowest/95 border-2 border-dark-outline-variant rounded p-gutter-sm">
+        <a href="cherry-blossom-kingdom"  class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm font-label hover:border-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Exit</span>
+        </a>
+        <div class="px-gutter-sm border-l border-dark-outline-variant">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block leading-tight">Cherry Blossom Kingdom</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">XYZ: -210, 74, 340 · 20.0 TPS</span>
+        </div>
+        <span class="px-gutter-xs py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label text-label-md">All Guests + VIP</span>
+      </div>
+
+      <!-- Right: Live Nearby Guests & Time/Temp -->
+      <aside aria-label="Nearby guests in realm" class="bg-dark-surface-container-lowest/95 border-2 border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs min-w-[260px]">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Nearby Guests (9 online)</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Peaceful</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">BirchCrafter99</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Seattle 06:26 AM · 9°C</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Prismarine_Jo</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Berlin 03:26 PM · 4°C</span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Center Crosshair -->
+    <div aria-hidden="true" class="relative z-10 flex items-center justify-center pointer-events-none my-auto py-16">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-dark-on-surface/50 bg-dark-surface/30 text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-md">add</span>
+      </span>
+    </div>
+
+    <!-- Bottom Console Gameplay HUD -->
+    <footer class="relative z-10 p-gutter-md lg:p-gutter-lg flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+
+      <!-- Bottom-Left: Live Realm Chat & Quick Command -->
+      <section aria-label="In-game chat" class="w-full lg:w-80 bg-dark-surface-container-lowest/95 border-2 border-dark-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+        <div id="chat-log" class="flex flex-col gap-1 font-mono text-mono-sm max-h-28 overflow-y-auto">
+          <p class="text-dark-on-surface-variant"><span class="text-dark-primary">[VIP]</span> BirchCrafter99: Welcome to Sakura Plaza!</p>
+          <p class="text-dark-on-surface-variant"><span class="text-dark-secondary">[Guest]</span> Prismarine_Jo: Claimed Plot #04 by the river.</p>
+          <p class="text-dark-on-surface">[KaelenCraft] Entered Cherry Blossom Kingdom.</p>
+        </div>
+        <form id="ingame-chat-form" class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+          <input id="ingame-chat-input" type="text" aria-label="Send in-game chat or command" placeholder="Say hello or /spawn..." class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded-sm px-gutter-sm py-1 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+          <button type="submit" class="px-gutter-sm py-1 bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md hover:bg-dark-primary-container">
+            Send
+          </button>
+        </form>
+      </section>
+
+      <!-- Bottom-Center: Health, Hunger, XP & 9-Slot Hotbar -->
+      <section aria-label="Player hotbar and vitals" class="mx-auto bg-dark-surface-container-lowest/95 border-2 border-dark-outline-variant border-b-4 rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <!-- Vitals & XP -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-1" aria-label="Health 20 of 20">
+            <span class="material-symbols-outlined text-title-md text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">20 / 20 HP</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">LVL 34</span>
+          <div class="flex items-center gap-1" aria-label="Hunger full">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">20 / 20</span>
+          </div>
+        </div>
+
+        <!-- XP Bar -->
+        <div class="w-full h-2 bg-dark-surface-variant rounded-sm overflow-hidden border border-dark-outline-variant">
+          <div class="h-full bg-dark-primary w-3/4"></div>
+        </div>
+
+        <!-- 9-Slot Console Hotbar -->
+        <div role="toolbar" aria-label="Inventory hotbar" class="grid grid-cols-5 sm:grid-cols-9 gap-gutter-xs">
+          <button type="button" data-slot="1" data-item="Netherite Pickaxe" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">construction</span>
+            <span class="font-mono text-mono-sm leading-none">1</span>
+          </button>
+          <button type="button" data-slot="2" data-item="Cherry Sapling x16" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">park</span>
+            <span class="font-mono text-mono-sm leading-none">16</span>
+          </button>
+          <button type="button" data-slot="3" data-item="Lantern x32" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+            <span class="font-mono text-mono-sm leading-none">32</span>
+          </button>
+          <button type="button" data-slot="4" data-item="Cherry Planks x64" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+            <span class="font-mono text-mono-sm leading-none">64</span>
+          </button>
+          <button type="button" data-slot="5" data-item="Golden Carrot x12" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">nutrition</span>
+            <span class="font-mono text-mono-sm leading-none">12</span>
+          </button>
+          <button type="button" data-slot="6" data-item="Spyglass" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span class="font-mono text-mono-sm leading-none">6</span>
+          </button>
+          <button type="button" data-slot="7" data-item="Elytra Wings" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">flight</span>
+            <span class="font-mono text-mono-sm leading-none">7</span>
+          </button>
+          <button type="button" data-slot="8" data-item="Firework Rocket x24" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+            <span class="font-mono text-mono-sm leading-none">24</span>
+          </button>
+          <button type="button" data-slot="9" data-item="Guest Plot Key" class="hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">vpn_key</span>
+            <span class="font-mono text-mono-sm leading-none">9</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span id="active-item-label" data-design-text-token="label-md" class="font-label text-label-md text-dark-primary">Equipped: Netherite Pickaxe</span>
+          <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant">
+            <button type="button" data-take-block class="inline-flex items-center gap-1 px-gutter-xs py-0.5 bg-dark-surface-container-low border border-dark-outline-variant rounded-sm hover:border-dark-primary text-dark-on-surface">
+              <strong class="text-dark-primary">[R]</strong> Take Block
+            </button>
+            <span><strong class="text-dark-primary">[A]</strong> Use</span>
+            <span><strong class="text-dark-secondary">[X]</strong> Craft</span>
+            <span><strong class="text-dark-on-surface">[B]</strong> Bag</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom-Right: Quick Console Actions -->
+      <div class="hidden lg:flex flex-col gap-gutter-xs bg-dark-surface-container-lowest/95 border-2 border-dark-outline-variant rounded p-gutter-sm shrink-0">
+        <button id="take-block-btn" data-take-block type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md hover:bg-dark-primary-container">
+          <span class="font-mono text-mono-sm font-bold">[R]</span>
+          <span>Take Block</span>
+        </button>
+        <button data-open-crafting="true" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">
+          <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">construction</span>
+          <span>Crafting Table</span>
+        </button>
+        <button data-action-toast="Teleported to Sakura Pagoda Plaza!" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">
+          <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">location_on</span>
+          <span>Warp: Plaza</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden class="fixed top-20 left-1/2 -translate-x-1/2 z-40 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-dark-inverse-primary text-title-md" aria-hidden="true">bolt</span>
+    <span id="action-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Action triggered</span>
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('action-toast');
+      var toastText = document.getElementById('action-toast-text');
+      var timer = null;
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2400);
+      }
+
+      document.querySelectorAll('[data-action-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-action-toast'));
+        });
+      });
+
+      var slots = document.querySelectorAll('.hotbar-slot');
+      var activeLabel = document.getElementById('active-item-label');
+      slots.forEach(function (slot) {
+        slot.addEventListener('click', function () {
+          slots.forEach(function (s) {
+            s.className = 'hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-sm hover:border-dark-primary';
+          });
+          slot.className = 'hotbar-slot w-11 h-11 flex flex-col items-center justify-center bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm';
+          var itemName = slot.getAttribute('data-item') || 'Item';
+          if (activeLabel) activeLabel.textContent = 'Equipped: ' + itemName;
+          showToast('Selected ' + itemName);
+        });
+      });
+
+      var blocks = ['Cherry Blossom Log', 'Sakura Leaves', 'Lantern', 'Cobblestone', 'Cherry Planks'];
+      var blockIdx = 0;
+      function takeBlock() {
+        var block = blocks[blockIdx % blocks.length];
+        blockIdx++;
+        if (activeLabel) activeLabel.textContent = 'Took Block: ' + block;
+        showToast('Took ' + block + ' (+1) [R]');
+      }
+
+      document.querySelectorAll('[data-take-block]').forEach(function (btn) {
+        btn.addEventListener('click', takeBlock);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          takeBlock();
+        } else if (e.key >= '1' && e.key <= '9') {
+          var targetSlot = document.querySelector('.hotbar-slot[data-slot="' + e.key + '"]');
+          if (targetSlot) targetSlot.click();
+        } else if ((e.key === 'x' || e.key === 'X') && window.VoxelRealms) {
+          e.preventDefault();
+          window.VoxelRealms.openCraftingModal();
+        }
+      });
+
+      var chatForm = document.getElementById('ingame-chat-form');
+      var chatInput = document.getElementById('ingame-chat-input');
+      var chatLog = document.getElementById('chat-log');
+      if (chatForm && chatInput && chatLog) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = chatInput.value.trim();
+          if (!val) return;
+          var p = document.createElement('p');
+          p.className = 'text-dark-on-surface';
+          p.textContent = '[KaelenCraft] ' + val;
+          chatLog.appendChild(p);
+
+          if (val.startsWith('/')) {
+            var reply = document.createElement('p');
+            reply.className = 'text-dark-primary';
+            var lower = val.toLowerCase();
+            if (lower === '/spawn' || lower === '/warp plaza') {
+              reply.textContent = '[Realm] Warped KaelenCraft to Sakura Plaza (-210, 74, 340).';
+              showToast('Teleported to Sakura Pagoda Plaza!');
+            } else if (lower === '/players') {
+              reply.textContent = '[Realm] Online (9): KaelenCraft, BirchCrafter99, Prismarine_Jo + 6 guests.';
+            } else if (lower === '/time') {
+              reply.textContent = '[Realm] Day 142 · 06:26 AM (Golden Sunrise).';
+            } else {
+              reply.textContent = '[Help] Commands: /spawn, /warp plaza, /players, /time';
+            }
+            chatLog.appendChild(reply);
+          } else {
+            showToast('Message sent to Cherry Blossom Kingdom');
+          }
+
+          chatLog.scrollTop = chatLog.scrollHeight;
+          chatInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="js/app.js"></script>
+</body></html>

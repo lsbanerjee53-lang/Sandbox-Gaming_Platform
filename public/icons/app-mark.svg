@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="VoxelRealms Mark">
+  <title>VoxelRealms</title>
+  <!-- Transparent standalone brand mark (ideal for headers, light/dark UI, README) -->
+  <g fill-opacity="0.16" stroke="none">
+    <polygon points="182,109 256,152 182,195 108,152" fill="#88D982"/>
+    <polygon points="330,109 404,152 330,195 256,152" fill="#88D982"/>
+    <polygon points="256,238 330,281 256,324 182,281" fill="#88D982" fill-opacity="0.24"/>
+    <polygon points="330,281 256,324 256,410 330,367" fill="#2E7D32" fill-opacity="0.30"/>
+  </g>
+  <g fill="none" stroke="#88D982" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="108,152 182,109 256,152 330,109 404,152 404,324 256,410 108,324"/>
+    <polyline points="108,152 182,195 256,152"/>
+    <line x1="182" y1="195" x2="182" y2="367"/>
+    <polyline points="404,152 330,195 256,152"/>
+    <line x1="330" y1="195" x2="330" y2="367"/>
+    <line x1="256" y1="152" x2="256" y2="238"/>
+    <polyline points="182,281 256,238 330,281"/>
+    <polyline points="182,281 256,324 330,281"/>
+    <line x1="256" y1="324" x2="256" y2="410"/>
+  </g>
+</svg>

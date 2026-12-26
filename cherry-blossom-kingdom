@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cherry Blossom Kingdom — Voxel Sandbox Gaming Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/voxelrealms.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">deployed_code</span>
+        </span>
+        <div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface block leading-none">Voxel Sandbox Gaming Platform</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">v1.21.4</span>
+        </div>
+      </div>
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-nav" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar-nav" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-dark-surface-container-low border-r-2 border-dark-outline-variant p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="index" class="hidden lg:flex items-center justify-between gap-gutter-sm group">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">deployed_code</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface block group-hover:text-dark-primary transition-colors">Voxel Sandbox Gaming Platform</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">JAVA + BEDROCK 1.21</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary sections" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Command Hub</span>
+          <a href="index" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Dashboard</span>
+            </span>
+          </a>
+          <a href="gaming-area" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Gaming Area</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6</span>
+            </span>
+          </a>
+          <a href="guest-registration" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Guest Registration</span>
+            </span>
+            <span id="nav-pending-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-mono tabular-nums">
+              <span data-sync-pending-guests data-design-text-token="mono-sm" class="font-mono text-mono-sm">3</span>
+            </span>
+          </a>
+          <a href="admin-dashboard" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Dashboard</span>
+            </span>
+          </a>
+          <a href="creator-updates" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Creator Updates</span>
+            </span>
+          </a>
+          <a href="user-profile" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">User Profile</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Minecraft Encyclopedia & Studio Links -->
+        <nav aria-label="Minecraft modules" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Minecraft Suite</span>
+          <a href="#crafting" data-open-crafting="true" data-open-crafting="true" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">construction</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Crafting &amp; Enchanting</span>
+          </a>
+          <a href="#biomes" data-open-biomes="true" data-open-biomes="true" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terrain</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Biomes &amp; World Seeds</span>
+          </a>
+                    <a href="weather-time" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Weather &amp; Time</span>
+          </a>
+<a href="modpacks-shaders" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Modpacks &amp; Shaders</span>
+          </a>
+          <a href="skin-studio" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">face</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Skin &amp; Texture Studio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Server Node Status Footer -->
+      <div class="pt-gutter-lg border-t-2 border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Cluster online" class="inline-block w-2.5 h-2.5 bg-dark-primary rounded-sm"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">US-East Node</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">20.0 TPS</span>
+        </div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">play.voxelrealms.gg</p>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-sm">A</span>
+            Select
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-dark-secondary text-dark-on-secondary rounded-sm font-label text-label-sm">B</span>
+            Back
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-dark-surface-variant text-dark-on-surface rounded-sm font-label text-label-sm">Y</span>
+            Menu
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Contextual World Header -->
+      <header class="bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="gaming-area" onclick="window.location.href='gaming-area'" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded font-label hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Worlds</span>
+          </a>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Cherry Blossom Kingdom</span>
+        </div>
+
+        <button onclick="window.location.href='cherry-blossom-live'" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Launch World</span>
+        </button>
+      </header>
+
+      <!-- Cherry Blossom Kingdom Content -->
+      <main id="cherry-blossom-kingdom" class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Hero Showcase Card -->
+        <section aria-label="Cherry Blossom Kingdom overview" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label text-label-md">All Guests + VIP</span>
+                <span class="px-gutter-sm py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Java + Bedrock</span>
+                <span class="px-gutter-sm py-gutter-xs bg-dark-secondary/15 text-dark-secondary border border-dark-secondary rounded-sm font-label text-label-md">Survival · Peaceful</span>
+              </div>
+
+              <div>
+                <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+                  Cherry Blossom Kingdom
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant mt-gutter-sm max-w-prose text-pretty">
+                  Peaceful town-building realm nestled in terraced sakura hills with protected guest plots, villager markets, and seasonal lantern festivals.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t-2 border-dark-outline-variant">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant block">Players</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">9 / 24</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant block">World Seed</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">-7731209</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant block">Tick Rate</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">20.0 TPS</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button onclick="window.location.href='cherry-blossom-live'" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Enter Kingdom</span>
+              </button>
+              <button data-copy-text="-210, 74, 340" data-copy-msg="Copied spawn coords (-210, 74, 340)!" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant border-b-4 rounded font-label hover:bg-dark-surface-container-low active:translate-y-px transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy Spawn Coords</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-dark-surface-container border-t-2 lg:border-t-0 lg:border-l-2 border-dark-outline-variant">
+            <img src="images/world_cherry_kingdom.jpg" alt="Cherry Blossom Kingdom terraced hills with wooden pagoda and lantern bridge" class="w-full h-64 lg:h-full object-cover" data-stitch-original-src="425d3eb2e20b04cf===../../images/world_cherry_kingdom.jpg">
+          </div>
+        </section>
+
+        <!-- Landmark Visual Gallery -->
+        <section aria-labelledby="landmarks-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="landmarks-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Kingdom Landmarks</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Spawn: (-210, 74, 340)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="h-full bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded overflow-hidden flex flex-col justify-between">
+              <div>
+                <img src="images/cherry_pagoda_village.jpg" alt="Cherry Blossom Kingdom village plaza with wooden pagoda, sakura trees, and glowing lanterns" class="w-full h-52 object-cover border-b-2 border-dark-outline-variant" data-stitch-original-src="924ca47142a104b4===../../images/cherry_pagoda_village.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Sakura Pagoda Market</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">(-195, 75, 310)</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                    Central villager trading square with Librarian stalls, cherry wood crafters, and a safe arrival fountain for all guests.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded overflow-hidden flex flex-col justify-between">
+              <div>
+                <img src="images/cherry_lantern_bridge.jpg" alt="Terraced cherry blossom mountain valley with wooden lantern bridge over river" class="w-full h-52 object-cover border-b-2 border-dark-outline-variant" data-stitch-original-src="e2ce6cd592a3e7eb===../../images/cherry_lantern_bridge.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Terraced Lantern Valley</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">(-245, 78, 390)</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                    Protected riverside building plots where guests and Special Guest VIPs can build cottages without grief risk.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Asymmetric 2-Column Split: Guest Plots (Left 7) / Active Players & Rules (Right 5) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 7 Columns: Protected Guest Plots -->
+          <section aria-labelledby="plots-heading" class="lg:col-span-7 bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 id="plots-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Protected Guest Plots</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Claim a pre-protected 32×32 build plot for visitors and Special Guests.
+                </p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">3 Open</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                <div>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block">Sakura River Plot #04</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">(-230, 74, 370) · 32×32 · All Guests</span>
+                </div>
+                <button data-claim-btn data-plot-name="Sakura River Plot #04" type="button" class="px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md hover:bg-dark-primary-container shrink-0">Claim Plot</button>
+              </li>
+
+              <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                <div>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block">Pagoda Overlook #09</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">(-180, 82, 295) · 32×32 · Special Guest VIP</span>
+                </div>
+                <button data-claim-btn data-plot-name="Pagoda Overlook #09" type="button" class="px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md hover:bg-dark-primary-container shrink-0">Claim Plot</button>
+              </li>
+
+              <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                <div>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block">Lantern Bridge Terrace #12</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">(-260, 76, 405) · 32×32 · All Guests</span>
+                </div>
+                <button data-claim-btn data-plot-name="Lantern Bridge Terrace #12" type="button" class="px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md hover:bg-dark-primary-container shrink-0">Claim Plot</button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Right 5 Columns: Online Guests & World Rules -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <section aria-labelledby="online-guests-heading" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="online-guests-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Online in Kingdom</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">9 active</span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block">BirchCrafter99</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Seattle · 06:25 AM · 9°C</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label text-label-md">Special Guest</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block">Prismarine_Jo</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Berlin · 03:25 PM · 4°C</span>
+                  </div>
+                  <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Bedrock</span>
+                </li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="rules-heading" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 id="rules-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">World Rules</h2>
+              <div class="flex items-center justify-between py-gutter-xs border-b border-dark-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Difficulty</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Peaceful</span>
+              </div>
+              <div class="flex items-center justify-between py-gutter-xs border-b border-dark-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Keep Inventory</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Enabled</span>
+              </div>
+              <div class="flex items-center justify-between py-gutter-xs">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Grief &amp; Fire Spread</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface">Protected</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-40 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-dark-inverse-primary text-title-md" aria-hidden="true">bolt</span>
+    <span id="action-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Action triggered</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var sidebar = document.getElementById('sidebar-nav');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          var isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var toast = document.getElementById('action-toast');
+      var toastText = document.getElementById('action-toast-text');
+      var timer = null;
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2600);
+      }
+
+      document.querySelectorAll('[data-action-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-action-toast'));
+        });
+      });
+
+      document.querySelectorAll('[data-claim-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-plot-name') || 'Plot';
+          btn.textContent = 'Claimed';
+          btn.disabled = true;
+          btn.className = 'px-gutter-md py-gutter-xs bg-dark-surface-variant text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md shrink-0';
+          showToast('Reserved ' + name + ' for your guest pass!');
+        });
+      });
+    })();
+  </script>
+
+
+  <script src="js/app.js"></script>
+</body></html>

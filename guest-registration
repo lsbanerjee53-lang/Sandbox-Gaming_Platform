@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Registration — Voxel Sandbox Gaming Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/voxelrealms.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">deployed_code</span>
+        </span>
+        <div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface block leading-none">Voxel Sandbox Gaming Platform</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">v1.21.4</span>
+        </div>
+      </div>
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-nav" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar-nav" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-dark-surface-container-low border-r-2 border-dark-outline-variant p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="index" class="hidden lg:flex items-center justify-between gap-gutter-sm group">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">deployed_code</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface block group-hover:text-dark-primary transition-colors">Voxel Sandbox Gaming Platform</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">JAVA + BEDROCK 1.21</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary sections" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Command Hub</span>
+          <a href="index" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Dashboard</span>
+            </span>
+          </a>
+          <a href="gaming-area" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Gaming Area</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6</span>
+            </span>
+          </a>
+          <a href="guest-registration" aria-current="page" class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Guest Registration</span>
+            </span>
+            <span id="nav-pending-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-mono tabular-nums">
+              <span data-sync-pending-guests data-design-text-token="mono-sm" class="font-mono text-mono-sm">3</span>
+            </span>
+          </a>
+          <a href="admin-dashboard" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Dashboard</span>
+            </span>
+          </a>
+          <a href="creator-updates" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Creator Updates</span>
+            </span>
+          </a>
+          <a href="user-profile" class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">User Profile</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Minecraft Encyclopedia & Studio Links -->
+        <nav aria-label="Minecraft modules" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Minecraft Suite</span>
+          <a href="#crafting" data-open-crafting="true" data-open-crafting="true" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">construction</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Crafting &amp; Enchanting</span>
+          </a>
+          <a href="#biomes" data-open-biomes="true" data-open-biomes="true" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terrain</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Biomes &amp; World Seeds</span>
+          </a>
+                    <a href="weather-time" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Weather &amp; Time</span>
+          </a>
+<a href="modpacks-shaders" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Modpacks &amp; Shaders</span>
+          </a>
+          <a href="skin-studio" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">face</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Skin &amp; Texture Studio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Server Node Status Footer -->
+      <div class="pt-gutter-lg border-t-2 border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Cluster online" class="inline-block w-2.5 h-2.5 bg-dark-primary rounded-sm"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">US-East Node</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">20.0 TPS</span>
+        </div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">play.voxelrealms.gg</p>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-sm">A</span>
+            Select
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-dark-secondary text-dark-on-secondary rounded-sm font-label text-label-sm">B</span>
+            Back
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center justify-center w-5 h-5 bg-dark-surface-variant text-dark-on-surface rounded-sm font-label text-label-sm">Y</span>
+            Menu
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Bar -->
+      <header class="bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <!-- Global Search -->
+        <form id="guest-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full md:max-w-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded overflow-hidden focus-within:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <input id="search-input-01" type="search" aria-label="Search guest gamertags or realms" placeholder="Search gamertags, passes, or realms..." class="flex-1 bg-transparent border-0 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="px-gutter-md py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-l-2 border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <!-- Player Profile & Quick Action -->
+        <div class="flex items-center justify-between md:justify-end gap-gutter-md">
+          <button data-copy-text="https://play.voxelrealms.gg/invite/VX-9482-EMERALD" data-copy-msg="Copied invite link https://play.voxelrealms.gg/invite/VX-9482-EMERALD" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant border-b-4 rounded font-label hover:bg-dark-surface-container-low active:translate-y-px transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Register Guest</span>
+          </button>
+
+          <a href="user-profile" title="Open KaelenCraft Profile" class="flex items-center gap-gutter-sm pl-gutter-md border-l-2 border-dark-outline-variant hover:opacity-90 transition-opacity">
+            <img src="images/avatar_player.jpg" alt="KaelenCraft voxel avatar" class="w-10 h-10 object-cover rounded-sm border-2 border-dark-on-surface" data-stitch-original-src="5364d13d1b15d5af===../../images/avatar_player.jpg">
+            <div class="hidden sm:block">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface block">KaelenCraft</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Realm Operator</span>
+            </div></a>
+        </div>
+      </header>
+
+      <!-- Guest Registration Content -->
+      <main id="guest-registration" class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">Guest Registration</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs">
+              Issue time-boxed Minecraft visitor passes, verify Java or Bedrock gamertags, and approve pending whitelist requests.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button data-action-toast="Generated 24h invite code: VX-9482-EMERALD" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label whitespace-nowrap hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate Invite Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Welcome Portal Banner -->
+        <section aria-label="Guest spawn portal preview" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 bg-dark-surface-container border-b-2 lg:border-b-0 lg:border-r-2 border-dark-outline-variant">
+            <img src="images/guest_portal_banner.jpg" alt="Voxel stone and glowing emerald welcome portal arch in an obsidian courtyard" class="w-full h-48 lg:h-full object-cover" data-stitch-original-src="c2c8a14d23e3b3a6===../../images/guest_portal_banner.jpg">
+          </div>
+          <div class="lg:col-span-7 p-gutter-lg flex flex-col justify-center gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-md">Spawn Gate</span>
+              <span class="px-gutter-sm py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Cross-Play Whitelist</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Emerald Courtyard Visitor Gate</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Approved guests spawn directly at the protected Emerald Courtyard with live local time, weather telemetry, and auto-expiring pass tokens.
+            </p>
+            <div class="mt-gutter-xs pt-gutter-sm border-t border-dark-outline-variant flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                <span class="inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">schedule</span>
+                  <span data-live-clock>--:--:--</span>
+                  <span class="text-dark-on-surface-variant">·</span>
+                  <span data-live-date class="text-dark-on-surface-variant">Syncing...</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs">
+                  <span data-weather-icon class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">wb_sunny</span>
+                  <span data-weather-label>Clear Sky · 14°C</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Spawn weather preview">
+                <button type="button" data-weather-btn="clear" aria-pressed="true" class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label text-label-md">Clear</button>
+                <button type="button" data-weather-btn="rain" aria-pressed="false" class="px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Rain</button>
+                <button type="button" data-weather-btn="storm" aria-pressed="false" class="px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Storm</button>
+                <button type="button" data-weather-btn="snow" aria-pressed="false" class="px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Snow</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guest Pass Metrics Strip -->
+        <section aria-label="Guest pass metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Pending Requests</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="metric-pending" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-secondary tabular-nums">3</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Needs review</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Active Visitors</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="metric-active" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">4</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">Online now</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Weekly Approvals</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">28</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">94% verified</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Default Expiry</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tabular-nums">48h</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Auto-revoke</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Asymmetric 2-Column Split: Registration Form + Guest Pass Queue -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 5 Columns: Issue Guest Pass Form -->
+          <section aria-labelledby="form-heading" class="lg:col-span-5 bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="form-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Issue Guest Pass</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                Add a temporary player to the realm whitelist with scoped permissions.
+              </p>
+            </div>
+
+            <form id="guest-registration-form" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="gamertag-input" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Minecraft Gamertag</label>
+                <input id="gamertag-input" name="gamertag" type="text" required placeholder="e.g. OakBuilder_24" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="edition-select" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Edition</label>
+                  <select id="edition-select" name="edition" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+                    <option value="Java">Java Edition</option>
+                    <option value="Bedrock">Bedrock Edition</option>
+                    <option value="Cross-Play">Cross-Play</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="duration-select" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Pass Duration</label>
+                  <select id="duration-select" name="duration" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+                    <option value="24h">24 Hours (Visitor)</option>
+                    <option value="48h">48 Hours (Weekend)</option>
+                    <option value="7d">7 Days (Trial Builder)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="realm-select" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Target Realm</label>
+                <select id="realm-select" name="realm" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+                  <option value="All 6 Realms (Universal)">All 6 Realms — Universal Access</option>
+                  <option value="Emerald Valley SMP">Emerald Valley SMP (Survival)</option>
+                  <option value="Redstone Forge Arena">Redstone Forge Arena (Creative)</option>
+                  <option value="Sky Citadel Isles">Sky Citadel Isles (Skyblock)</option>
+                  <option value="Cherry Blossom Kingdom">Cherry Blossom Kingdom (Peaceful)</option>
+                  <option value="Trial Chambers Vault">Trial Chambers Vault (Hardcore)</option>
+                  <option value="Nether Bastion Outpost">Nether Bastion Outpost (PvP)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tier-select" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Permission Tier</label>
+                <select id="tier-select" name="tier" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+                  <option value="Special Guest">Special Guest — VIP all-worlds pass</option>
+                  <option value="Visitor">Visitor — Explore &amp; chat only</option>
+                  <option value="Trial Builder">Trial Builder — Claimed plot access</option>
+                  <option value="Co-op Squad">Co-op Squad — Full survival party</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="location-select" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Guest Location (Live Time &amp; Weather)</label>
+                <select id="location-select" name="location" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+                  <option value="Seattle, US|America/Los_Angeles|Light Rain|9°C|rainy">Seattle, US · Light Rain · 9°C</option>
+                  <option value="London, UK|Europe/London|Overcast|7°C|cloud">London, UK · Overcast · 7°C</option>
+                  <option value="Tokyo, JP|Asia/Tokyo|Clear Night|11°C|nights_stay">Tokyo, JP · Clear Night · 11°C</option>
+                  <option value="Berlin, DE|Europe/Berlin|Crisp Mist|4°C|foggy">Berlin, DE · Crisp Mist · 4°C</option>
+                  <option value="Toronto, CA|America/Toronto|Light Snow|-2°C|weather_snowy">Toronto, CA · Light Snow · -2°C</option>
+                  <option value="Sydney, AU|Australia/Sydney|Clear Sky|22°C|wb_sunny">Sydney, AU · Clear Sky · 22°C</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="sponsor-note" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Host Note (Optional)</label>
+                <input id="sponsor-note" name="note" type="text" placeholder="Invited for weekend Nether rail build" class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+              </div>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">how_to_reg</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Issue Guest Pass</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Right 7 Columns: Whitelist Queue & Active Guest Directory -->
+          <section aria-labelledby="queue-heading" class="lg:col-span-7 bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <h2 id="queue-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Guest Pass Queue</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Approve pending registrations or revoke active visitor passes in real time.
+                </p>
+              </div>
+
+              <!-- Status Filter Tabs -->
+              <div role="tablist" aria-label="Filter guest passes" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="pending" class="filter-tab px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Pending</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="approved" class="filter-tab px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Approved</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="expired" class="filter-tab px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Expired</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Guest List -->
+            <ul id="guest-pass-list" class="flex flex-col gap-gutter-sm">
+              <!-- Row 1: Pending -->
+              <li data-status="pending" data-searchable="BirchCrafter99 Java Emerald Valley SMP Visitor Seattle" class="guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-secondary text-dark-on-secondary rounded-sm font-mono text-mono-md shrink-0">BC</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">BirchCrafter99</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Java</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label text-label-md">Special Guest</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs">
+                      All 6 Realms · Special Guest · 24h pass
+                    </p>
+                    <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>
+                        <span data-tz-clock="America/Los_Angeles" data-tz-prefix="Seattle, US · ">Seattle, US · 06:09 AM</span>
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">rainy</span>
+                        <span>Light Rain · 9°C</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+                  <span class="status-pill px-gutter-sm py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-label">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Pending</span>
+                  </span>
+                  <button type="button" data-approve-btn class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label hover:bg-dark-primary-container">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Approve</span>
+                  </button>
+                  <button type="button" data-revoke-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-error hover:text-dark-error">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Revoke</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Row 2: Pending -->
+              <li data-status="pending" data-searchable="NetherScout_K Bedrock Redstone Forge Arena Trial Builder London" class="guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-secondary text-dark-on-secondary rounded-sm font-mono text-mono-md shrink-0">NS</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">NetherScout_K</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Bedrock</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs">
+                      Redstone Forge Arena · Trial Builder · 7d pass
+                    </p>
+                    <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>
+                        <span data-tz-clock="Europe/London" data-tz-prefix="London, UK · ">London, UK · 02:09 PM</span>
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">cloud</span>
+                        <span>Overcast · 7°C</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+                  <span class="status-pill px-gutter-sm py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-label">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Pending</span>
+                  </span>
+                  <button type="button" data-approve-btn class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label hover:bg-dark-primary-container">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Approve</span>
+                  </button>
+                  <button type="button" data-revoke-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-error hover:text-dark-error">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Revoke</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Row 3: Pending -->
+              <li data-status="pending" data-searchable="DeepslateFox Java Sky Citadel Isles Co-op Squad Tokyo" class="guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-secondary text-dark-on-secondary rounded-sm font-mono text-mono-md shrink-0">DF</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">DeepslateFox</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Java</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs">
+                      Sky Citadel Isles · Co-op Squad · 48h pass
+                    </p>
+                    <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>
+                        <span data-tz-clock="Asia/Tokyo" data-tz-prefix="Tokyo, JP · ">Tokyo, JP · 11:09 PM</span>
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">nights_stay</span>
+                        <span>Clear Night · 11°C</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+                  <span class="status-pill px-gutter-sm py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-label">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Pending</span>
+                  </span>
+                  <button type="button" data-approve-btn class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label hover:bg-dark-primary-container">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Approve</span>
+                  </button>
+                  <button type="button" data-revoke-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-error hover:text-dark-error">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Revoke</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Row 4: Approved -->
+              <li data-status="approved" data-searchable="Prismarine_Jo Cross-Play Emerald Valley SMP Weekend Berlin" class="guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary rounded-sm font-mono text-mono-md shrink-0">PJ</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Prismarine_Jo</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Cross-Play</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs">
+                      Emerald Valley SMP · Trial Builder · <span class="font-mono tabular-nums">36h 15m left</span>
+                    </p>
+                    <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>
+                        <span data-tz-clock="Europe/Berlin" data-tz-prefix="Berlin, DE · ">Berlin, DE · 03:09 PM</span>
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">foggy</span>
+                        <span>Crisp Mist · 4°C</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+                  <span class="status-pill px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Approved</span>
+                  </span>
+                  <button type="button" data-revoke-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-error hover:text-dark-error">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Revoke</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Row 5: Approved -->
+              <li data-status="approved" data-searchable="AmethystMiner88 Java Sky Citadel Isles Visitor Toronto" class="guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary rounded-sm font-mono text-mono-md shrink-0">AM</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">AmethystMiner88</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Java</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs">
+                      Sky Citadel Isles · Visitor · <span class="font-mono tabular-nums">18h 40m left</span>
+                    </p>
+                    <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>
+                        <span data-tz-clock="America/Toronto" data-tz-prefix="Toronto, CA · ">Toronto, CA · 09:09 AM</span>
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">weather_snowy</span>
+                        <span>Light Snow · -2°C</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+                  <span class="status-pill px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Approved</span>
+                  </span>
+                  <button type="button" data-revoke-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-error hover:text-dark-error">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Revoke</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Row 6: Expired -->
+              <li data-status="expired" data-searchable="CobbleKnight Bedrock Emerald Valley SMP Expired Sydney" class="guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded">
+                <div class="flex items-start gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container-highest text-dark-on-surface rounded-sm font-mono text-mono-md shrink-0">CK</span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">CobbleKnight</span>
+                      <span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">Bedrock</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs text-balance">
+                      Emerald Valley SMP · Visitor · Expired 2d ago
+                    </p>
+                    <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>
+                        <span data-tz-clock="Australia/Sydney" data-tz-prefix="Sydney, AU · ">Sydney, AU · 01:09 AM</span>
+                      </span>
+                      <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">
+                        <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">wb_sunny</span>
+                        <span>Clear Sky · 22°C</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+                  <span class="status-pill px-gutter-sm py-gutter-xs bg-dark-surface-container-highest text-dark-on-surface rounded-sm font-label">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Expired</span>
+                  </span>
+                  <button type="button" data-approve-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Renew</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-40 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-dark-inverse-primary text-title-md" aria-hidden="true">bolt</span>
+    <span id="action-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Action triggered</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var sidebar = document.getElementById('sidebar-nav');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          var isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var toast = document.getElementById('action-toast');
+      var toastText = document.getElementById('action-toast-text');
+      var timer = null;
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2800);
+      }
+
+      document.querySelectorAll('[data-action-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-action-toast'));
+        });
+      });
+
+      function updateMetrics() {
+        var pendingCount = document.querySelectorAll('#guest-pass-list .guest-row[data-status="pending"]').length;
+        var approvedCount = document.querySelectorAll('#guest-pass-list .guest-row[data-status="approved"]').length;
+        var metricPending = document.getElementById('metric-pending');
+        var metricActive = document.getElementById('metric-active');
+        var navBadge = document.querySelector('#nav-pending-badge span');
+        if (metricPending) metricPending.textContent = String(pendingCount);
+        if (metricActive) metricActive.textContent = String(approvedCount);
+        if (navBadge) navBadge.textContent = String(pendingCount);
+        if (window.VoxelRealms) {
+          window.VoxelRealms.saveState({ pendingGuests: pendingCount, approvedGuests: approvedCount });
+        }
+      }
+
+      function bindRowActions(row) {
+        var approveBtn = row.querySelector('[data-approve-btn]');
+        var revokeBtn = row.querySelector('[data-revoke-btn]');
+        var pill = row.querySelector('.status-pill');
+        var pillText = pill ? pill.querySelector('span') : null;
+
+        if (approveBtn) {
+          approveBtn.addEventListener('click', function () {
+            row.setAttribute('data-status', 'approved');
+            row.classList.remove('opacity-75');
+            if (pill && pillText) {
+              pill.className = 'status-pill px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label';
+              pillText.textContent = 'Approved';
+            }
+            approveBtn.hidden = true;
+            updateMetrics();
+            showToast('Guest pass approved and synced to realm whitelist.');
+          });
+        }
+
+        if (revokeBtn) {
+          revokeBtn.addEventListener('click', function () {
+            row.setAttribute('data-status', 'expired');
+            row.classList.add('opacity-75');
+            if (pill && pillText) {
+              pill.className = 'status-pill px-gutter-sm py-gutter-xs bg-dark-surface-container-highest text-dark-on-surface-variant rounded-sm font-label';
+              pillText.textContent = 'Revoked';
+            }
+            revokeBtn.hidden = true;
+            if (approveBtn) approveBtn.hidden = true;
+            updateMetrics();
+            showToast('Guest pass revoked from realm whitelist.');
+          });
+        }
+      }
+
+      document.querySelectorAll('#guest-pass-list .guest-row').forEach(bindRowActions);
+      updateMetrics();
+
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          filterTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'filter-tab px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-primary';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'filter-tab px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label';
+
+          document.querySelectorAll('#guest-pass-list .guest-row').forEach(function (row) {
+            var status = row.getAttribute('data-status');
+            row.hidden = filter !== 'all' && status !== filter;
+          });
+        });
+      });
+
+      var regForm = document.getElementById('guest-registration-form');
+      var guestList = document.getElementById('guest-pass-list');
+      if (regForm && guestList) {
+        regForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var tag = document.getElementById('gamertag-input').value.trim();
+          if (!tag) return;
+          var edition = document.getElementById('edition-select').value;
+          var duration = document.getElementById('duration-select').value;
+          var realm = document.getElementById('realm-select').value;
+          var tier = document.getElementById('tier-select').value;
+          var locParts = (document.getElementById('location-select').value || 'Seattle, US|America/Los_Angeles|Light Rain|9°C|rainy').split('|');
+          var city = locParts[0] || 'Seattle, US';
+          var tz = locParts[1] || 'America/Los_Angeles';
+          var weather = locParts[2] || 'Clear Sky';
+          var temp = locParts[3] || '14°C';
+          var weatherIcon = locParts[4] || 'wb_sunny';
+          var initials = tag.slice(0, 2).toUpperCase();
+
+          var li = document.createElement('li');
+          li.setAttribute('data-status', 'approved');
+          li.setAttribute('data-searchable', tag + ' ' + edition + ' ' + realm + ' ' + tier + ' ' + city);
+          li.className = 'guest-row flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded';
+          li.innerHTML =
+            '<div class="flex items-start gap-gutter-sm min-w-0">' +
+              '<span class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary rounded-sm font-mono text-mono-md shrink-0">' + initials + '</span>' +
+              '<div class="min-w-0">' +
+                '<div class="flex flex-wrap items-center gap-gutter-xs">' +
+                  '<span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface"></span>' +
+                  '<span class="px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm"></span>' +
+                '</div>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs"></p>' +
+                '<div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-xs">' +
+                  '<span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">' +
+                    '<span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">schedule</span>' +
+                    '<span class="guest-tz-label"></span>' +
+                  '</span>' +
+                  '<span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-on-surface tabular-nums">' +
+                    '<span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">' + weatherIcon + '</span>' +
+                    '<span class="guest-weather-label"></span>' +
+                  '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between sm:justify-end gap-gutter-sm shrink-0">' +
+              '<span class="status-pill px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label">' +
+                '<span data-design-text-token="label-md" class="font-label text-label-md">Approved</span>' +
+              '</span>' +
+              '<button type="button" data-revoke-btn class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label hover:border-dark-error hover:text-dark-error">' +
+                '<span data-design-text-token="label-md" class="font-label text-label-md">Revoke</span>' +
+              '</button>' +
+            '</div>';
+
+          var spans = li.querySelectorAll('span');
+          spans[1].textContent = tag;
+          spans[2].textContent = edition;
+          li.querySelector('p').textContent = realm + ' · ' + tier + ' · ' + duration + ' pass';
+          var tzEl = li.querySelector('.guest-tz-label');
+          tzEl.setAttribute('data-tz-clock', tz);
+          tzEl.setAttribute('data-tz-prefix', city + ' · ');
+          li.querySelector('.guest-weather-label').textContent = weather + ' · ' + temp;
+
+          guestList.prepend(li);
+          if (window.VoxelRealms && window.VoxelRealms.refreshClocks) {
+            window.VoxelRealms.refreshClocks();
+          }
+          bindRowActions(li);
+          updateMetrics();
+          regForm.reset();
+          showToast('Issued ' + duration + ' guest pass for ' + tag + '!');
+        });
+      }
+
+      var searchForm = document.getElementById('guest-search-form');
+      var searchInput = document.getElementById('search-input-01');
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('#guest-pass-list [data-searchable]').forEach(function (el) {
+            var hay = (el.getAttribute('data-searchable') || '').toLowerCase();
+            el.hidden = q.length > 0 && hay.indexOf(q) === -1;
+          });
+        });
+        searchInput.addEventListener('input', function () {
+          if (searchInput.value.trim() === '') {
+            document.querySelectorAll('#guest-pass-list [data-searchable]').forEach(function (el) {
+              el.hidden = false;
+            });
+          }
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="js/app.js"></script>
+  <script src="js/weather-time.js"></script>
+</body></html>

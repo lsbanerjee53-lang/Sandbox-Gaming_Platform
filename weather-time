@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather &amp; Time — Voxel Sandbox Gaming Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/voxelrealms.css">
+</head>
+
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header
+      class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span
+          class="inline-flex items-center justify-center w-9 h-9 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;"
+            aria-hidden="true">deployed_code</span>
+        </span>
+        <div>
+          <span data-design-text-token="headline-sm"
+            class="font-headline text-headline-sm text-dark-on-surface block leading-none">Voxel Sandbox Gaming Platform</span>
+          <span data-design-text-token="mono-sm"
+            class="font-mono text-mono-sm text-dark-on-surface-variant">v1.21.4</span>
+        </div>
+      </div>
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button"
+        data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="sidebar-nav"
+        class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar-nav"
+      class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-dark-surface-container-low border-r-2 border-dark-outline-variant p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="index" class="hidden lg:flex items-center justify-between gap-gutter-sm group">
+          <div class="flex items-center gap-gutter-sm">
+            <span
+              class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;"
+                aria-hidden="true">deployed_code</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-sm"
+                class="font-headline text-headline-sm text-dark-on-surface block group-hover:text-dark-primary transition-colors">Voxel Sandbox Gaming Platform</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">JAVA +
+                BEDROCK 1.21</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary sections" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md"
+            class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Command
+            Hub</span>
+          <a href="index"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Dashboard</span>
+            </span>
+          </a>
+          <a href="gaming-area"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Gaming Area</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric"
+              role="status"
+              class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6</span>
+            </span>
+          </a>
+          <a href="guest-registration"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Guest Registration</span>
+            </span>
+            <span id="nav-pending-badge" data-component-id="badge-warning" data-component-type="badge"
+              data-component-variant="warning" role="status"
+              class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-mono tabular-nums">
+              <span data-sync-pending-guests data-design-text-token="mono-sm" class="font-mono text-mono-sm">3</span>
+            </span>
+          </a>
+          <a href="admin-dashboard"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Dashboard</span>
+            </span>
+          </a>
+          <a href="creator-updates"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Creator Updates</span>
+            </span>
+          </a>
+          <a href="user-profile"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">User Profile</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Minecraft Encyclopedia & Studio Links -->
+        <nav aria-label="Minecraft modules" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md"
+            class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Minecraft
+            Suite</span>
+          <a href="#crafting" data-open-crafting="true"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">construction</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Crafting &amp; Enchanting</span>
+          </a>
+          <a href="#biomes" data-open-biomes="true"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terrain</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Biomes &amp; World Seeds</span>
+          </a>
+          <a href="weather-time" aria-current="page"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;"
+              aria-hidden="true">wb_sunny</span>
+            <span data-design-text-token="body-md" class="font-label text-label-lg">Weather &amp; Time</span>
+          </a>
+          <a href="modpacks-shaders"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Modpacks &amp; Shaders</span>
+          </a>
+          <a href="skin-studio"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">face</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Skin &amp; Texture Studio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Server Node Status Footer -->
+      <div class="pt-gutter-lg border-t-2 border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status"
+              aria-label="Cluster online" class="inline-block w-2.5 h-2.5 bg-dark-primary rounded-sm"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">US-East
+              Node</span>
+          </div>
+          <span data-design-text-token="mono-sm"
+            class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">20.0 TPS</span>
+        </div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+          play.voxelrealms.gg</p>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span
+              class="inline-flex items-center justify-center w-5 h-5 bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-sm">A</span>
+            Select
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span
+              class="inline-flex items-center justify-center w-5 h-5 bg-dark-secondary text-dark-on-secondary rounded-sm font-label text-label-sm">B</span>
+            Back
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span
+              class="inline-flex items-center justify-center w-5 h-5 bg-dark-surface-variant text-dark-on-surface rounded-sm font-label text-label-sm">Y</span>
+            Menu
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Bar -->
+      <header
+        class="bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <form id="weather-search-form" data-component-id="searchbar-standard" data-component-type="searchbar"
+          data-component-variant="standard" role="search"
+          class="flex items-center w-full md:max-w-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded overflow-hidden focus-within:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <input id="search-input-01" type="search" aria-label="Search realms or guest cities"
+            placeholder="Search realms, cities, or weather..."
+            class="flex-1 bg-transparent border-0 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search"
+            class="px-gutter-md py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-l-2 border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between md:justify-end gap-gutter-md">
+          <button onclick="window.location.href='guest-registration'" data-component-id="button-secondary"
+            data-component-type="button" data-component-variant="secondary" type="button"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant border-b-4 rounded font-label hover:bg-dark-surface-container-low active:translate-y-px transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Register Guest</span>
+          </button>
+
+          <a href="user-profile" title="Open KaelenCraft Profile"
+            class="flex items-center gap-gutter-sm pl-gutter-md border-l-2 border-dark-outline-variant hover:opacity-90 transition-opacity">
+            <img src="images/avatar_player.jpg" alt="KaelenCraft voxel avatar"
+              class="w-10 h-10 object-cover rounded-sm border-2 border-dark-on-surface">
+            <div class="hidden sm:block">
+              <span data-design-text-token="title-sm"
+                class="font-title text-title-sm text-dark-on-surface block">KaelenCraft</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Realm
+                Operator</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Weather & Time Content -->
+      <main id="weather-time"
+        class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+              <span
+                class="px-gutter-sm py-gutter-xs bg-dark-primary/10 text-dark-primary border border-dark-primary rounded-sm font-label text-label-md">Live
+                Telemetry</span>
+              <span
+                class="px-gutter-sm py-gutter-xs bg-dark-secondary/15 text-dark-secondary border border-dark-secondary rounded-sm font-label text-label-md">Cluster
+                Sky Sync</span>
+            </div>
+            <h1 data-design-text-token="headline-lg"
+              class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">Weather &amp; Time
+            </h1>
+            <p data-design-text-token="body-md"
+              class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs">
+              Real-time local console clock, cluster sky cycle controls, per-world weather conditions, and global guest
+              timezones.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="gaming-area"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label whitespace-nowrap hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Gaming Area</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Clock & Cluster Weather Split -->
+        <section aria-label="Local clock and cluster weather control"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <article
+            class="lg:col-span-5 bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md"
+                class="font-label text-label-md text-dark-on-surface-variant uppercase">Local Console Time</span>
+              <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">schedule</span>
+            </div>
+            <div>
+              <div data-live-clock class="font-mono text-display-lg text-dark-on-surface tabular-nums">--:--:--</div>
+              <p data-live-date class="font-mono text-mono-md text-dark-primary mt-gutter-xs">Syncing local timezone...
+              </p>
+            </div>
+            <div
+              class="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant">
+              <span>Cluster Sync: 20.0 TPS</span>
+              <span>Auto-tick 1s</span>
+            </div>
+          </article>
+
+          <article
+            class="lg:col-span-7 bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span
+                  class="inline-flex items-center justify-center w-14 h-14 bg-dark-surface-container-low border-2 border-dark-outline-variant rounded-sm text-dark-secondary shrink-0">
+                  <span data-weather-icon class="material-symbols-outlined text-headline-lg"
+                    aria-hidden="true">wb_sunny</span>
+                </span>
+                <div>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md text-dark-on-surface-variant uppercase block">Cluster Weather &amp;
+                    Sky Cycle</span>
+                  <div data-weather-label class="font-headline text-headline-md text-dark-on-surface">Clear Sky · 14°C
+                  </div>
+                  <p data-weather-detail class="font-mono text-mono-sm text-dark-primary tabular-nums">Day 142 · 06:26
+                    AM · Wind 8 km/h NE</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Cluster sky cycle">
+                <button type="button" data-weather-btn="clear" aria-pressed="true"
+                  class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm font-label text-label-md">Clear</button>
+                <button type="button" data-weather-btn="rain" aria-pressed="false"
+                  class="px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Rain</button>
+                <button type="button" data-weather-btn="storm" aria-pressed="false"
+                  class="px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Storm</button>
+                <button type="button" data-weather-btn="snow" aria-pressed="false"
+                  class="px-gutter-sm py-gutter-xs bg-dark-surface-container-low text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Snow</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+              <div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">WIND</span>
+                <span data-weather-wind class="font-mono text-mono-md text-dark-on-surface tabular-nums">8 km/h
+                  NE</span>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">HUMIDITY</span>
+                <span data-weather-humidity class="font-mono text-mono-md text-dark-on-surface tabular-nums">42%</span>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant block">VISIBILITY</span>
+                <span data-weather-visibility class="font-mono text-mono-md text-dark-on-surface tabular-nums">16
+                  chunks</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Per-Realm Weather & In-Game Time -->
+        <section aria-labelledby="realm-weather-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="realm-weather-heading" data-design-text-token="headline-md"
+              class="font-headline text-headline-md text-dark-on-surface">Realm Time &amp; Weather</h2>
+            <a href="gaming-area" class="font-label text-label-lg text-dark-primary hover:underline">View in Gaming
+              Area</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <article data-searchable="Emerald Valley SMP Clear Sunrise 14°C Overworld"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Emerald Valley SMP</h3>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant">06:26 AM · Day 142</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-dark-secondary"
+                  aria-hidden="true">wb_sunny</span>
+              </div>
+              <div
+                class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-mono-sm">
+                <span class="text-dark-primary">Clear Sunrise · 14°C</span>
+                <button type="button" data-launch-world="Emerald Valley SMP"
+                  class="text-dark-on-surface hover:text-dark-primary font-label">Connect</button>
+              </div>
+            </article>
+
+            <article data-searchable="Redstone Forge Arena Cavern Clear 21°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Redstone Forge Arena</h3>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant">12:00 PM · Always Day</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-dark-secondary"
+                  aria-hidden="true">light_mode</span>
+              </div>
+              <div
+                class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-mono-sm">
+                <span class="text-dark-primary">Cavern Clear · 21°C</span>
+                <button type="button" data-launch-world="Redstone Forge Arena"
+                  class="text-dark-on-surface hover:text-dark-primary font-label">Connect</button>
+              </div>
+            </article>
+
+            <article data-searchable="Sky Citadel Isles High Winds 8°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Sky Citadel Isles</h3>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant">03:45 PM · High Altitude</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">air</span>
+              </div>
+              <div
+                class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-mono-sm">
+                <span class="text-dark-primary">High Winds · 8°C</span>
+                <button type="button" data-launch-world="Sky Citadel Isles"
+                  class="text-dark-on-surface hover:text-dark-primary font-label">Connect</button>
+              </div>
+            </article>
+
+            <article data-searchable="Cherry Blossom Kingdom Sakura Breeze 12°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Cherry Blossom Kingdom</h3>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant">06:26 AM · Golden Hour</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-dark-secondary"
+                  aria-hidden="true">partly_cloudy_day</span>
+              </div>
+              <div
+                class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-mono-sm">
+                <span class="text-dark-primary">Sakura Breeze · 12°C</span>
+                <a href="cherry-blossom-kingdom"
+                  class="text-dark-on-surface hover:text-dark-primary font-label">Enter</a>
+              </div>
+            </article>
+
+            <article data-searchable="Trial Chambers Vault Deep Fog 6°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Trial Chambers Vault</h3>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant">11:40 PM · Subterranean</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-dark-on-surface-variant"
+                  aria-hidden="true">foggy</span>
+              </div>
+              <div
+                class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-mono-sm">
+                <span class="text-dark-primary">Deep Fog · 6°C</span>
+                <button type="button" data-launch-world="Trial Chambers Vault"
+                  class="text-dark-on-surface hover:text-dark-primary font-label">Connect</button>
+              </div>
+            </article>
+
+            <article data-searchable="Nether Bastion Outpost Ash Storm 48°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Nether Bastion Outpost</h3>
+                  <p class="font-mono text-mono-sm text-dark-on-surface-variant">Nether Cycle · Basalt Deltas</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-dark-error"
+                  aria-hidden="true">local_fire_department</span>
+              </div>
+              <div
+                class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-mono-sm">
+                <span class="text-dark-secondary">Ash Storm · 48°C</span>
+                <button type="button" data-launch-world="Nether Bastion Outpost"
+                  class="text-dark-on-surface hover:text-dark-primary font-label">Connect</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Global Guest Cities Time & Weather -->
+        <section aria-labelledby="cities-weather-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="cities-weather-heading" data-design-text-token="headline-md"
+              class="font-headline text-headline-md text-dark-on-surface">Guest Regions — Live Time &amp; Weather</h2>
+            <a href="guest-registration" class="font-label text-label-lg text-dark-primary hover:underline">Manage
+              Guest Passes</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <article data-searchable="Seattle US Light Rain 9°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">Seattle, US</h3>
+                <p data-tz-clock="America/Los_Angeles" class="font-mono text-mono-md text-dark-primary tabular-nums">
+                  --:--</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant">Light Rain · 9°C</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-dark-secondary"
+                aria-hidden="true">rainy</span>
+            </article>
+
+            <article data-searchable="London UK Overcast 7°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">London, UK</h3>
+                <p data-tz-clock="Europe/London" class="font-mono text-mono-md text-dark-primary tabular-nums">--:--</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant">Overcast · 7°C</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant"
+                aria-hidden="true">cloud</span>
+            </article>
+
+            <article data-searchable="Tokyo JP Clear Night 11°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">Tokyo, JP</h3>
+                <p data-tz-clock="Asia/Tokyo" class="font-mono text-mono-md text-dark-primary tabular-nums">--:--</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant">Clear Night · 11°C</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-dark-secondary"
+                aria-hidden="true">nights_stay</span>
+            </article>
+
+            <article data-searchable="Berlin DE Crisp Mist 4°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">Berlin, DE</h3>
+                <p data-tz-clock="Europe/Berlin" class="font-mono text-mono-md text-dark-primary tabular-nums">--:--</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant">Crisp Mist · 4°C</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-dark-on-surface-variant"
+                aria-hidden="true">foggy</span>
+            </article>
+
+            <article data-searchable="Toronto CA Light Snow -2°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">Toronto, CA</h3>
+                <p data-tz-clock="America/Toronto" class="font-mono text-mono-md text-dark-primary tabular-nums">--:--
+                </p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant">Light Snow · -2°C</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-dark-primary"
+                aria-hidden="true">weather_snowy</span>
+            </article>
+
+            <article data-searchable="Sydney AU Clear Sky 22°C"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">Sydney, AU</h3>
+                <p data-tz-clock="Australia/Sydney" class="font-mono text-mono-md text-dark-primary tabular-nums">--:--
+                </p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant">Clear Sky · 22°C</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-dark-secondary"
+                aria-hidden="true">wb_sunny</span>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden
+    class="fixed bottom-6 right-6 z-40 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-dark-inverse-primary text-title-md" aria-hidden="true">bolt</span>
+    <span id="action-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Action
+      triggered</span>
+  </div>
+
+  <script>
+    (function () {
+      var searchForm = document.getElementById('weather-search-form');
+      var searchInput = document.getElementById('search-input-01');
+      if (searchForm && searchInput) {
+        function filterCards() {
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('[data-searchable]').forEach(function (el) {
+            var hay = (el.getAttribute('data-searchable') || '').toLowerCase();
+            el.hidden = q.length > 0 && hay.indexOf(q) === -1;
+          });
+        }
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          filterCards();
+        });
+        searchInput.addEventListener('input', filterCards);
+      }
+    })();
+  </script>
+  <script src="js/app.js"></script>
+  <script src="js/weather-time.js"></script>
+</body>
+
+</html>

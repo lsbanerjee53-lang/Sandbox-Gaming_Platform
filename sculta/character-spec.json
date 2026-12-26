@@ -1,0 +1,77 @@
+{
+  "name": "Blocky Character Custom Color-Swapped Rig",
+  "engine": "sculta",
+  "repository": "https://github.com/wrong-nebula/sculta",
+  "scale": {
+    "heightMeters": 1.8,
+    "voxelUnitsHeight": 32,
+    "uvCanvas": [64, 64]
+  },
+  "uvZones": {
+    "head": { "size": [8, 8, 8], "center": [0, 28, 0] },
+    "torso": { "size": [8, 12, 4], "center": [0, 18, 0] },
+    "rightArmClassic": { "size": [4, 12, 4], "pivot": [-6, 23, 0] },
+    "leftArmClassic": { "size": [4, 12, 4], "pivot": [6, 23, 0] },
+    "rightArmSlim": { "size": [3, 12, 4], "pivot": [-5.5, 23, 0] },
+    "leftArmSlim": { "size": [3, 12, 4], "pivot": [5.5, 23, 0] },
+    "rightLeg": { "size": [4, 12, 4], "pivot": [-2, 12, 0] },
+    "leftLeg": { "size": [4, 12, 4], "pivot": [2, 12, 0] }
+  },
+  "sockets": {
+    "HEAD_SOCKET": { "pos": [0, 32, 0], "purpose": "Helmet / Hat / Headband / Visor" },
+    "BACK_SOCKET": { "pos": [0, 23, -2.2], "purpose": "Cape / Backpack" },
+    "R_HAND_SOCKET": { "pos": [-6, 13, 0.5], "purpose": "Sword / Tool" },
+    "L_HAND_SOCKET": { "pos": [6, 13, 0.5], "purpose": "Shield / Offhand" },
+    "ROOT_JOINT": { "pos": [0, 0, 0], "purpose": "Root Pivot" }
+  },
+  "outfits": [
+    {
+      "id": "ninja",
+      "index": "01",
+      "label": "Red / Black Ninja",
+      "shortLabel": "Ninja",
+      "palette": {
+        "crimson": "#B22222",
+        "charcoal": "#1A1A1A",
+        "shadow": "#2D2D2D",
+        "ruby": "#D12C2C"
+      }
+    },
+    {
+      "id": "knight",
+      "index": "02",
+      "label": "Royal Blue / Gold Knight",
+      "shortLabel": "Knight",
+      "palette": {
+        "royalBlue": "#1E40AF",
+        "gold": "#EAB308",
+        "steel": "#64748B",
+        "navy": "#1E293B"
+      }
+    },
+    {
+      "id": "ranger",
+      "index": "03",
+      "label": "Green / Brown Ranger",
+      "shortLabel": "Ranger",
+      "palette": {
+        "forest": "#2E6F40",
+        "leather": "#78350F",
+        "moss": "#4D7C0F",
+        "tan": "#D97706"
+      }
+    },
+    {
+      "id": "futuristic",
+      "index": "04",
+      "label": "Purple / Cyan Futuristic",
+      "shortLabel": "Futuristic",
+      "palette": {
+        "violet": "#581C87",
+        "neonCyan": "#06B6D4",
+        "darkSlate": "#0F172A",
+        "indigo": "#312E81"
+      }
+    }
+  ]
+}

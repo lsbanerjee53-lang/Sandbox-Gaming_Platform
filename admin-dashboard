@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Voxel Sandbox Gaming Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/voxelrealms.css">
+</head>
+
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header
+      class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span
+          class="inline-flex items-center justify-center w-9 h-9 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;"
+            aria-hidden="true">deployed_code</span>
+        </span>
+        <div>
+          <span data-design-text-token="headline-sm"
+            class="font-headline text-headline-sm text-dark-on-surface block leading-none">Voxel Sandbox Gaming Platform</span>
+          <span data-design-text-token="mono-sm"
+            class="font-mono text-mono-sm text-dark-on-surface-variant">v1.21.4</span>
+        </div>
+      </div>
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button"
+        data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="sidebar-nav"
+        class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant rounded hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar-nav"
+      class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-dark-surface-container-low border-r-2 border-dark-outline-variant p-gutter-lg min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="index" class="hidden lg:flex items-center justify-between gap-gutter-sm group">
+          <div class="flex items-center gap-gutter-sm">
+            <span
+              class="inline-flex items-center justify-center w-10 h-10 bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;"
+                aria-hidden="true">deployed_code</span>
+            </span>
+            <div>
+              <span data-design-text-token="headline-sm"
+                class="font-headline text-headline-sm text-dark-on-surface block group-hover:text-dark-primary transition-colors">Voxel Sandbox Gaming Platform</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">JAVA +
+                BEDROCK 1.21</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary sections" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md"
+            class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Command
+            Hub</span>
+          <a href="index"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Main Dashboard</span>
+            </span>
+          </a>
+          <a href="gaming-area"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Gaming Area</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric"
+              role="status"
+              class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono tabular-nums">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6</span>
+            </span>
+          </a>
+          <a href="guest-registration"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Guest Registration</span>
+            </span>
+            <span id="nav-pending-badge" data-component-id="badge-warning" data-component-type="badge"
+              data-component-variant="warning" role="status"
+              class="inline-flex items-center justify-center min-w-[24px] px-gutter-xs py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-mono tabular-nums">
+              <span data-sync-pending-guests data-design-text-token="mono-sm" class="font-mono text-mono-sm">3</span>
+            </span>
+          </a>
+          <a href="admin-dashboard" aria-current="page"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Dashboard</span>
+            </span>
+          </a>
+          <a href="creator-updates"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Creator Updates</span>
+            </span>
+          </a>
+          <a href="user-profile"
+            class="flex items-center justify-between px-gutter-md py-gutter-sm text-dark-on-surface hover:bg-dark-surface-container-high border-2 border-transparent rounded font-label transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">User Profile</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Minecraft Encyclopedia & Studio Links -->
+        <nav aria-label="Minecraft modules" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md"
+            class="font-label text-label-md text-dark-on-surface-variant uppercase px-gutter-sm mb-gutter-xs">Minecraft
+            Suite</span>
+          <a href="#crafting" data-open-crafting="true" data-open-crafting="true"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">construction</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Crafting &amp; Enchanting</span>
+          </a>
+          <a href="#biomes" data-open-biomes="true" data-open-biomes="true"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terrain</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Biomes &amp; World Seeds</span>
+          </a>
+          <a href="weather-time"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Weather &amp; Time</span>
+          </a>
+          <a href="modpacks-shaders"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Modpacks &amp; Shaders</span>
+          </a>
+          <a href="skin-studio"
+            class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high rounded transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">face</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Skin &amp; Texture Studio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Server Node Status Footer -->
+      <div class="pt-gutter-lg border-t-2 border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status"
+              aria-label="Cluster online" class="inline-block w-2.5 h-2.5 bg-dark-primary rounded-sm"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">US-East
+              Node</span>
+          </div>
+          <span data-design-text-token="mono-sm"
+            class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">20.0 TPS</span>
+        </div>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+          play.voxelrealms.gg</p>
+        <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span
+              class="inline-flex items-center justify-center w-5 h-5 bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-sm">A</span>
+            Select
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span
+              class="inline-flex items-center justify-center w-5 h-5 bg-dark-secondary text-dark-on-secondary rounded-sm font-label text-label-sm">B</span>
+            Back
+          </span>
+          <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-dark-on-surface-variant">
+            <span
+              class="inline-flex items-center justify-center w-5 h-5 bg-dark-surface-variant text-dark-on-surface rounded-sm font-label text-label-sm">Y</span>
+            Menu
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Bar -->
+      <header
+        class="bg-dark-surface-container-lowest border-b-2 border-dark-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <!-- Global Search -->
+        <form id="admin-search-form" data-component-id="searchbar-standard" data-component-type="searchbar"
+          data-component-variant="standard" role="search"
+          class="flex items-center w-full md:max-w-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded overflow-hidden focus-within:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <input id="search-input-01" type="search" aria-label="Search realms, alerts, or console logs"
+            placeholder="Search realms, alerts, or players..."
+            class="flex-1 bg-transparent border-0 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search"
+            class="px-gutter-md py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-l-2 border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <!-- Player Profile & Quick Action -->
+        <div class="flex items-center justify-between md:justify-end gap-gutter-md">
+          <button onclick="window.location.href='guest-registration'" data-component-id="button-secondary"
+            data-component-type="button" data-component-variant="secondary" type="button"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-dark-surface-container-lowest text-dark-on-surface border-2 border-dark-outline-variant border-b-4 rounded font-label hover:bg-dark-surface-container-low active:translate-y-px transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Register Guest</span>
+          </button>
+
+          <a href="user-profile" title="Open KaelenCraft Profile"
+            class="flex items-center gap-gutter-sm pl-gutter-md border-l-2 border-dark-outline-variant hover:opacity-90 transition-opacity">
+            <img src="images/avatar_player.jpg" alt="KaelenCraft voxel avatar"
+              class="w-10 h-10 object-cover rounded-sm border-2 border-dark-on-surface"
+              data-stitch-original-src="5364d13d1b15d5af===../../images/avatar_player.jpg">
+            <div class="hidden sm:block">
+              <span data-design-text-token="title-sm"
+                class="font-title text-title-sm text-dark-on-surface block">KaelenCraft</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Realm
+                Operator</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Admin Dashboard Content -->
+      <main id="admin-dashboard"
+        class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg"
+              class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">Admin Dashboard
+            </h1>
+            <p data-design-text-token="body-md"
+              class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs">
+              Monitor cluster TPS, control all six Minecraft realms, run console commands, and resolve moderation
+              alerts.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button data-action-toast="Running /save-all across all 6 realms..." data-component-id="button-with-icon"
+              data-component-type="button" data-component-variant="with-icon" type="button"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label whitespace-nowrap hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">backup</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Backup All Realms</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cluster Core Visual Banner -->
+        <section aria-label="Cluster core visual"
+          class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div
+            class="lg:col-span-5 bg-dark-surface-container border-b-2 lg:border-b-0 lg:border-r-2 border-dark-outline-variant">
+            <img src="images/admin_cluster_banner.jpg"
+              alt="Voxel glowing emerald command block core surrounded by redstone repeaters and obsidian pillars"
+              class="w-full h-48 lg:h-full object-cover"
+              data-stitch-original-src="2ae711376369711d===../../images/admin_cluster_banner.jpg">
+          </div>
+          <div class="lg:col-span-7 p-gutter-lg flex flex-col justify-center gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span
+                class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary rounded-sm font-label text-label-md">Cluster
+                Core</span>
+              <span
+                class="px-gutter-sm py-gutter-xs bg-dark-surface-variant text-dark-on-surface rounded-sm font-mono text-mono-sm">US-East
+                · 6 Realms Linked</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">
+              Obsidian Command Matrix</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Real-time RCON bridge, automated 4-hour world snapshots, and CoreProtect anti-grief telemetry across all
+              six active Minecraft worlds.
+            </p>
+          </div>
+        </section>
+
+        <!-- Cluster Health Telemetry Strip -->
+        <section aria-label="Cluster health telemetry" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md"
+              class="font-label text-label-md text-dark-on-surface-variant">Cluster TPS</span>
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-xs">
+              <span data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-dark-on-surface tabular-nums">20.0</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Optimal</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Memory
+              Usage</span>
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-xs">
+              <span data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-dark-on-surface tabular-nums">18.4 GB</span>
+              <span data-design-text-token="mono-sm"
+                class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">of 32 GB</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Active
+              Realms</span>
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-xs">
+              <span data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-dark-on-surface tabular-nums">6 / 6</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Online</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+            class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md"
+              class="font-label text-label-md text-dark-on-surface-variant">Moderation Flags</span>
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-xs">
+              <span id="flag-count" data-design-text-token="headline-md"
+                class="font-headline text-headline-md text-dark-secondary tabular-nums">2</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Needs
+                review</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Asymmetric 2-Column Split: Realm Controls + Console (Left 7) / Moderation & Backups (Right 5) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 7 Columns -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+            <!-- Realm Instance Controls (All 6 Worlds) -->
+            <section aria-labelledby="instances-heading"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="instances-heading" data-design-text-token="headline-md"
+                  class="font-headline text-headline-md text-dark-on-surface">Realm Instances</h2>
+                <span data-design-text-token="mono-sm"
+                  class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">6 active worlds</span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li data-searchable="Emerald Valley SMP Survival"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Emerald Valley SMP</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">14/32 players · 20.0 TPS
+                      · All Players + Special Guests</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <button data-action-toast="Saved snapshot for Emerald Valley SMP." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Backup</button>
+                    <button data-action-toast="Queued graceful restart for Emerald Valley SMP." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-secondary">Restart</button>
+                  </div>
+                </li>
+
+                <li data-searchable="Redstone Forge Arena Creative"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Redstone Forge Arena</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">11/20 players · 20.0 TPS
+                      · All Players + Special Guests</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <button data-action-toast="Saved snapshot for Redstone Forge Arena." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Backup</button>
+                    <button data-action-toast="Queued graceful restart for Redstone Forge Arena." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-secondary">Restart</button>
+                  </div>
+                </li>
+
+                <li data-searchable="Sky Citadel Isles Skyblock"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Sky Citadel Isles</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">13/24 players · 19.9 TPS
+                      · All Players + Special Guests</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <button data-action-toast="Saved snapshot for Sky Citadel Isles." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Backup</button>
+                    <button data-action-toast="Queued graceful restart for Sky Citadel Isles." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-secondary">Restart</button>
+                  </div>
+                </li>
+
+                <li data-searchable="Cherry Blossom Kingdom Peaceful"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Cherry Blossom Kingdom</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">9/24 players · 20.0 TPS ·
+                      All Players + Special Guests</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <button data-action-toast="Saved snapshot for Cherry Blossom Kingdom." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Backup</button>
+                    <button data-action-toast="Queued graceful restart for Cherry Blossom Kingdom." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-secondary">Restart</button>
+                  </div>
+                </li>
+
+                <li data-searchable="Trial Chambers Vault Hardcore"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Trial Chambers Vault</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">6/12 players · 19.7 TPS ·
+                      All Players + Special Guests</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <button data-action-toast="Saved snapshot for Trial Chambers Vault." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Backup</button>
+                    <button data-action-toast="Queued graceful restart for Trial Chambers Vault." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-secondary">Restart</button>
+                  </div>
+                </li>
+
+                <li data-searchable="Nether Bastion Outpost PvP"
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-sm">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Nether Bastion Outpost</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">8/16 players · 19.8 TPS ·
+                      All Players + Special Guests</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs shrink-0">
+                    <button data-action-toast="Saved snapshot for Nether Bastion Outpost." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Backup</button>
+                    <button data-action-toast="Queued graceful restart for Nether Bastion Outpost." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-secondary">Restart</button>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Live Server Console -->
+            <section aria-labelledby="console-heading"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="console-heading" data-design-text-token="headline-md"
+                  class="font-headline text-headline-md text-dark-on-surface">Server Console</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">RCON
+                  Connected</span>
+              </div>
+
+              <div id="console-output"
+                class="bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded p-gutter-md font-mono text-mono-sm flex flex-col gap-gutter-xs">
+                <p>[05:56:12 INFO]: [EmeraldValley] KaelenCraft issued /save-all</p>
+                <p>[05:56:13 INFO]: Saved all 6 world dimensions in 142ms.</p>
+                <p>[05:57:40 INFO]: [Whitelist] Synced guest pass for Prismarine_Jo (36h remaining).</p>
+                <p>[05:58:04 WARN]: [NetherBastion] TNT ignition flagged at (-240, 68, 912).</p>
+              </div>
+
+              <form id="console-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+                <input id="console-input" type="text" aria-label="Enter Minecraft server command"
+                  placeholder="Enter command (e.g. /tps or /say Server backup at 06:00)"
+                  class="flex-1 px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+                <button type="submit"
+                  class="px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary border-2 border-dark-on-surface border-b-4 rounded font-label hover:bg-dark-primary-container active:translate-y-px transition-colors duration-state-change ease-state-change shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Run Command</span>
+                </button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right 5 Columns -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+
+            <!-- Moderation & Anti-Grief Alerts -->
+            <section aria-labelledby="moderation-heading"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="moderation-heading" data-design-text-token="headline-sm"
+                  class="font-headline text-headline-sm text-dark-on-surface">Moderation Alerts</h2>
+                <span data-design-text-token="mono-sm"
+                  class="font-mono text-mono-sm text-dark-secondary">CoreProtect</span>
+              </div>
+
+              <ul id="moderation-list" class="flex flex-col gap-gutter-sm">
+                <li data-searchable="TNT Ignition Nether Bastion Outpost"
+                  class="mod-item p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <span data-design-text-token="title-sm"
+                        class="font-title text-title-sm text-dark-on-surface block">TNT Ignition Flag</span>
+                      <span data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-dark-on-surface-variant">Nether Bastion Outpost · (-240, 68,
+                        912)</span>
+                    </div>
+                    <span
+                      class="px-gutter-xs py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-label text-label-md shrink-0">Review</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button data-action-toast="Teleporting camera to (-240, 68, 912)..." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Inspect</button>
+                    <button data-resolve-btn type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md">Resolve</button>
+                  </div>
+                </li>
+
+                <li data-searchable="Chunk Load Spike Trial Chambers Vault"
+                  class="mod-item p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <span data-design-text-token="title-sm"
+                        class="font-title text-title-sm text-dark-on-surface block">Entity Cap Warning</span>
+                      <span data-design-text-token="body-sm"
+                        class="font-body text-body-sm text-dark-on-surface-variant">Trial Chambers Vault · 310 mobs in
+                        spawner</span>
+                    </div>
+                    <span
+                      class="px-gutter-xs py-gutter-xs bg-dark-secondary text-dark-on-secondary rounded-sm font-label text-label-md shrink-0">Review</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button data-action-toast="Running /kill @e[type=item] cleanup..." type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-sm font-label text-label-md hover:border-dark-primary">Purge
+                      Drops</button>
+                    <button data-resolve-btn type="button"
+                      class="px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border border-dark-on-surface rounded-sm font-label text-label-md">Resolve</button>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- World Backups -->
+            <section aria-labelledby="backups-heading"
+              class="bg-dark-surface-container-lowest border-2 border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="backups-heading" data-design-text-token="headline-sm"
+                  class="font-headline text-headline-sm text-dark-on-surface">Recent Snapshots</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Auto
+                  every 4h</span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li
+                  class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-dark-outline-variant">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Emerald Valley SMP</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">4.2 GB · 14m ago</span>
+                  </div>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md text-dark-primary">Verified</span>
+                </li>
+                <li
+                  class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-dark-outline-variant">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Redstone Forge Arena</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">1.8 GB · 1h ago</span>
+                  </div>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md text-dark-primary">Verified</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+                  <div>
+                    <span data-design-text-token="title-sm"
+                      class="font-title text-title-sm text-dark-on-surface block">Nether Bastion Outpost</span>
+                    <span data-design-text-token="mono-sm"
+                      class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">2.6 GB · 2h ago</span>
+                  </div>
+                  <span data-design-text-token="label-md"
+                    class="font-label text-label-md text-dark-primary">Verified</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" hidden
+    class="fixed bottom-6 right-6 z-40 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface border-2 border-dark-on-surface rounded flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-dark-inverse-primary text-title-md" aria-hidden="true">bolt</span>
+    <span id="action-toast-text" data-design-text-token="label-lg" class="font-label text-label-lg">Action
+      triggered</span>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var sidebar = document.getElementById('sidebar-nav');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          var isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var toast = document.getElementById('action-toast');
+      var toastText = document.getElementById('action-toast-text');
+      var timer = null;
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.hidden = false;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2600);
+      }
+
+      document.querySelectorAll('[data-action-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-action-toast'));
+        });
+      });
+
+      var consoleForm = document.getElementById('console-form');
+      var consoleInput = document.getElementById('console-input');
+      var consoleOutput = document.getElementById('console-output');
+      if (consoleForm && consoleInput && consoleOutput) {
+        consoleForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var cmd = consoleInput.value.trim();
+          if (!cmd) return;
+          var line = document.createElement('p');
+          line.textContent = '[05:59:10 INFO]: [RCON] Executed "' + cmd + '" -> OK';
+          consoleOutput.appendChild(line);
+          consoleInput.value = '';
+          showToast('Executed server command: ' + cmd);
+        });
+      }
+
+      document.querySelectorAll('[data-resolve-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.mod-item');
+          if (item) item.hidden = true;
+          var remaining = document.querySelectorAll('.mod-item:not([hidden])').length;
+          var flagCount = document.getElementById('flag-count');
+          if (flagCount) flagCount.textContent = String(remaining);
+          showToast('Moderation alert marked resolved.');
+        });
+      });
+
+      var searchForm = document.getElementById('admin-search-form');
+      var searchInput = document.getElementById('search-input-01');
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('[data-searchable]').forEach(function (el) {
+            var hay = (el.getAttribute('data-searchable') || '').toLowerCase();
+            el.hidden = q.length > 0 && hay.indexOf(q) === -1;
+          });
+        });
+        searchInput.addEventListener('input', function () {
+          if (searchInput.value.trim() === '') {
+            document.querySelectorAll('[data-searchable]').forEach(function (el) {
+              el.hidden = false;
+            });
+          }
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

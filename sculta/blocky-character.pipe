@@ -1,0 +1,28 @@
+# Blocky Character — Sculta-Pipe Geometry Definition
+# Source: Blocky Character Custom Color-Swapped Rig Sheet (Steve-style 64x64 UV)
+# Proportions: 32 voxel units total height (1.8m game scale)
+#
+# Run with sculta CLI (https://github.com/wrong-nebula/sculta):
+#   sculta run sculta/blocky-character.pipe --out public/assets/blocky-character.glb
+
+# --- Head (8 x 8 x 8) at Y = 24..32 ---
+box 8 8 8 | translate 0 28 0 | name HEAD
+
+# --- Torso (8 x 12 x 4) at Y = 12..24 ---
+box 8 12 4 | translate 0 18 0 | name TORSO
+
+# --- Right Arm (4 x 12 x 4, Classic) at X = -6, Y = 12..24 ---
+# For Slim (3px) rig, change width from 4 to 3 and X offset to -5.5
+box 4 12 4 | translate -6 18 0 | name R_ARM
+
+# --- Left Arm (4 x 12 x 4, Classic) at X = +6, Y = 12..24 ---
+box 4 12 4 | translate 6 18 0 | name L_ARM
+
+# --- Right Leg (4 x 12 x 4) at X = -2, Y = 0..12 ---
+box 4 12 4 | translate -2 6 0 | name R_LEG
+
+# --- Left Leg (4 x 12 x 4) at X = +2, Y = 0..12 ---
+box 4 12 4 | translate 2 6 0 | name L_LEG
+
+# --- Back Cape Attachment (10 x 16 x 1) at BACK_SOCKET ---
+box 10 16 1 | translate 0 16 -2.5 | name CAPE

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="VoxelRealms App Icon">
+  <title>VoxelRealms</title>
+  <!-- Background tile matching manifest.json (#10150F) -->
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="#10150F" stroke="#2D3D2B" stroke-width="6"/>
+
+  <!-- Subtle inner radial glow -->
+  <defs>
+    <radialGradient id="vrGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#88D982" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10150F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vrStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8F0A1"/>
+      <stop offset="55%" stop-color="#88D982"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#vrGlow)"/>
+
+  <!-- Laravel-inspired isometric V-voxel ribbon (dx=74, dy=43, s=86, origin=256,238) -->
+  <!-- Solid subtle fills for depth without clutter -->
+  <g fill-opacity="0.14" stroke="none">
+    <!-- Left pillar top face: (0,1,2)->(1,1,2)->(1,2,2)->(0,2,2) -->
+    <polygon points="182,109 256,152 182,195 108,152" fill="#CBFFC2" fill-opacity="0.22"/>
+    <!-- Left pillar outer-left face: (0,2,2)->(1,2,2)->(1,2,0)->(0,2,0) -->
+    <polygon points="108,152 182,195 182,367 108,324" fill="#88D982"/>
+    <!-- Right pillar top face: (1,0,2)->(2,0,2)->(2,1,2)->(1,1,2) -->
+    <polygon points="330,109 404,152 330,195 256,152" fill="#CBFFC2" fill-opacity="0.22"/>
+    <!-- Right pillar outer-right face: (2,0,2)->(2,1,2)->(2,1,0)->(2,0,0) -->
+    <polygon points="404,152 330,195 330,367 404,324" fill="#4ADE80"/>
+    <!-- Center bridge top face: (1,1,1)->(2,1,1)->(2,2,1)->(1,2,1) -->
+    <polygon points="256,238 330,281 256,324 182,281" fill="#CBFFC2" fill-opacity="0.28"/>
+    <!-- Center bridge front-left & front-right faces -->
+    <polygon points="182,281 256,324 256,410 182,367" fill="#88D982" fill-opacity="0.20"/>
+    <polygon points="330,281 256,324 256,410 330,367" fill="#2E7D32" fill-opacity="0.38"/>
+  </g>
+
+  <!-- Razor-sharp Laravel-style isometric linework -->
+  <g fill="none" stroke="url(#vrStroke)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Outer silhouette contour of the V-voxel emblem -->
+    <polygon points="108,152 182,109 256,152 330,109 404,152 404,324 256,410 108,324"/>
+
+    <!-- Left pillar inner vertical & cap edges -->
+    <polyline points="108,152 182,195 256,152"/>
+    <line x1="182" y1="195" x2="182" y2="367"/>
+
+    <!-- Right pillar inner vertical & cap edges -->
+    <polyline points="404,152 330,195 256,152"/>
+    <line x1="330" y1="195" x2="330" y2="367"/>
+
+    <!-- Central recessed spine -->
+    <line x1="256" y1="152" x2="256" y2="238"/>
+
+    <!-- Lower connecting front voxel cube -->
+    <polyline points="182,281 256,238 330,281"/>
+    <polyline points="182,281 256,324 330,281"/>
+    <line x1="256" y1="324" x2="256" y2="410"/>
+  </g>
+
+  <!-- Bright inner vertex highlight dot -->
+  <circle cx="256" cy="238" r="5" fill="#CBFFC2"/>
+</svg>
