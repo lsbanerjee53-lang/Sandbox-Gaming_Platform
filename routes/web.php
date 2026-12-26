@@ -20,11 +20,11 @@ $pages = [
 ];
 
 Route::prefix('api/guest/payment')->group(function () {
-    Route::get('/plan', [GuestPaymentController::class, 'plan']);
-    Route::post('/checkout', [GuestPaymentController::class, 'checkout']);
-    Route::post('/webhook', [GuestPaymentController::class, 'webhook']);
-    Route::get('/success', [GuestPaymentController::class, 'success']);
-    Route::get('/cancel', [GuestPaymentController::class, 'cancel']);
+    Route::get('/plan', [GuestPaymentController::class, 'plan'])->middleware('throttle:20,1');
+    Route::post('/checkout', [GuestPaymentController::class, 'checkout'])->middleware('throttle:5,1');
+    Route::post('/webhook', [GuestPaymentController::class, 'webhook'])->middleware('throttle:60,1');
+    Route::get('/success', [GuestPaymentController::class, 'success'])->middleware('throttle:20,1');
+    Route::get('/cancel', [GuestPaymentController::class, 'cancel'])->middleware('throttle:20,1');
 });
 
 foreach ($pages as $uri => $filename) {

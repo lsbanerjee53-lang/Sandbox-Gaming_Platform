@@ -165,9 +165,14 @@
 
         <div id="checkout-result" hidden class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-primary rounded font-body text-body-sm text-dark-on-surface"></div>
 
-        <footer class="pt-gutter-sm border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs font-mono text-mono-sm text-dark-on-surface-variant">
-          <span>Gateway endpoint: <code class="text-dark-on-surface">/api/guest/payment/checkout</code></span>
-          <span>Default mode: <code id="gateway-mode" class="text-dark-primary">sandbox</code></span>
+        <footer class="pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-xs font-mono text-mono-sm text-dark-on-surface-variant">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <span>Gateway endpoint: <code class="text-dark-on-surface">/api/guest/payment/checkout</code></span>
+            <span>Default mode: <code id="gateway-mode" class="text-dark-primary">sandbox</code></span>
+          </div>
+          <p class="font-body text-body-sm text-dark-on-surface-variant pt-gutter-xs border-t border-dark-outline-variant/50">
+            <strong class="text-dark-on-surface">Security &amp; Fraud Help:</strong> Payments use HTTPS, CSRF protection, rate limiting, and zero card storage. In India, report suspected online payment fraud to the official National Cyber Crime Helpline <strong class="text-dark-primary">1930</strong> or <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="text-dark-primary underline">cybercrime.gov.in</a>. <span class="text-dark-on-surface-variant/80">(Informational link only — VoxelRealms is independent and not affiliated with or endorsed by RBI, SBI, or Cyber Crime Police.)</span>
+          </p>
         </footer>
       </section>
     </main>

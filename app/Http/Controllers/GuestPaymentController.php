@@ -48,12 +48,25 @@ class GuestPaymentController extends Controller
                 $validated['payer_phone'] ?? null
             );
         } catch (RuntimeException $e) {
-            Log::warning('Guest checkout session error', ['error' => $e->getMessage()]);
+            Log::warning('Guest checkout session error', [
+                'username' => $validated['username'],
+                'email_masked' => $this->maskEmail($validated['email']),
+                'error' => $e->getMessage(),
+            ]);
 
             return response()->json([
                 'error' => $e->getMessage(),
             ], 422);
         }
+
+        Log::info('Guest checkout session initialized', [
+            'username' => $validated['username'],
+            'email_masked' => $this->maskEmail($validated['email']),
+            'payer_phone_masked' => isset($validated['payer_phone']) ? $this->maskPhone($validated['payer_phone']) : null,
+            'mode' => $session['mode'] ?? 'unknown',
+            'status' => $session['status'] ?? 'unknown',
+            'ip' => $request->ip(),
+        ]);
 
         return response()->json($session, 201);
     }
@@ -99,5 +112,27 @@ class GuestPaymentController extends Controller
     public function cancel(): RedirectResponse
     {
         return redirect('/guest-payment?status=cancelled');
+    }
+
+    private function maskEmail(string $email): string
+    {
+        $parts = explode('@', $email, 2);
+        if (count($parts) !== 2) {
+            return '***';
+        }
+        $local = $parts[0];
+        $visible = strlen($local) <= 2 ? substr($local, 0, 1) : substr($local, 0, 2);
+
+        return $visible.'***@'.$parts[1];
+    }
+
+    private function maskPhone(string $phone): string
+    {
+        $digits = preg_replace('/\D+/', '', $phone) ?? '';
+        if (strlen($digits) <= 4) {
+            return '****';
+        }
+
+        return str_repeat('*', strlen($digits) - 4).substr($digits, -4);
     }
 }
