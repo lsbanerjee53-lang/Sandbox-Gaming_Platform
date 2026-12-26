@@ -16,5 +16,6 @@
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased">
   @yield('content')
   <script src="{{ asset('js/app.js') }}"></script>
+  <script src="{{ asset('js/creator-grand-entry.js') }}"></script>
 </body>
 </html>
