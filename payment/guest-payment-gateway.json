@@ -1,0 +1,67 @@
+{
+  "name": "VoxelRealms Guest Pass Payment Gateway",
+  "planCode": "guest_quarterly_trial",
+  "currency": "USD",
+  "trial": {
+    "months": 8,
+    "dueTodayCents": 0,
+    "dueTodayFormatted": "$0.00"
+  },
+  "recurring": {
+    "amountCents": 2000,
+    "amountFormatted": "$20.00",
+    "interval": "month",
+    "intervalCount": 3,
+    "description": "$20.00 USD billed every 3 months after the 8-month free trial ends."
+  },
+  "lateFine": {
+    "enabled": true,
+    "appliesAfterTrialMonths": 8,
+    "gracePeriodDays": 0,
+    "amountCents": 4500,
+    "amountFormatted": "$45.00",
+    "totalIfOverdueCents": 6500,
+    "totalIfOverdueFormatted": "$65.00",
+    "description": "One-time $45.00 USD fine applied if payment is not received after the 8-month free trial ends."
+  },
+  "supportedGateways": {
+    "sandbox": "Local simulation mode (default, no real charges).",
+    "upi": "Indian mobile number / UPI payment destination configured via local .env (manual payment; AutoPay requires Razorpay, Cashfree, or PhonePe PG).",
+    "stripe": "Stripe Hosted Checkout recurring subscription with 8-month trial_end."
+  },
+  "envVariables": {
+    "PAYMENT_GATEWAY": "sandbox | upi | stripe",
+    "PAYMENT_CURRENCY": "USD",
+    "GUEST_TRIAL_MONTHS": "8",
+    "GUEST_BILLING_AMOUNT_CENTS": "2000",
+    "GUEST_LATE_FINE_CENTS": "4500",
+    "GUEST_GRACE_PERIOD_DAYS": "0",
+    "GUEST_BILLING_INTERVAL_MONTHS": "3",
+    "PAYMENT_INDIA_MOBILE": "Fill in ONLY inside local .env (+91...)",
+    "PAYMENT_UPI_ID": "Fill in ONLY inside local .env (example@ybl)",
+    "PAYMENT_PAYEE_NAME": "VoxelRealms",
+    "GUEST_BILLING_AMOUNT_INR": "Optional INR amount for $20.00 quarterly fee",
+    "GUEST_LATE_FINE_INR": "Optional INR amount for $45.00 late fine"
+  },
+  "endpoints": {
+    "page": "GET /guest-payment",
+    "plan": "GET /api/guest/payment/plan",
+    "checkout": "POST /api/guest/payment/checkout",
+    "webhook": "POST /api/guest/payment/webhook",
+    "success": "GET /api/guest/payment/success",
+    "cancel": "GET /api/guest/payment/cancel"
+  },
+  "artisanCommands": [
+    "php artisan migrate",
+    "php artisan guest:apply-late-fines"
+  ],
+  "laravelFiles": [
+    "config/payment.php",
+    "app/Services/GuestPaymentGateway.php",
+    "app/Http/Controllers/GuestPaymentController.php",
+    "database/migrations/2026_12_26_000001_create_guest_subscriptions_table.php",
+    "guest-payment",
+    "routes/web.php",
+    "routes/console.php"
+  ]
+}
