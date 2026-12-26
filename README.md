@@ -32,6 +32,18 @@ Run the included PowerShell deployment script from Laragon Terminal (or PowerShe
 
 It ensures runtime directories and `.env` exist, runs `composer install`, generates `APP_KEY` if blank, prepares SQLite and runs migrations, builds Vite assets (when `npm` is available), creates `public/storage`, and caches config/routes/views in production/staging.
 
+## Guest Payment Gateway
+
+Guest subscriptions include an **8-month free trial ($0.00 due today)**, then **$20.00 USD billed every 3 months**:
+
+- `guest-payment` — Guest Pass billing page & live billing schedule preview (`/guest-payment`)
+- `config/payment.php` — Gateway & plan settings (`trial_months: 8`, `amount_cents: 2000`, `interval_count: 3`)
+- `app/Services/GuestPaymentGateway.php` — Safe calendar-month trial scheduling, Stripe Checkout session builder, sandbox simulator, and HMAC webhook signature verification
+- `app/Http/Controllers/GuestPaymentController.php` — `/api/guest/payment/{plan,checkout,webhook,success,cancel}` endpoints
+- `database/migrations/2026_12_26_000001_create_guest_subscriptions_table.php` — Schema for tracking trial & recurring billing status (no card numbers stored)
+
+Defaults to `PAYMENT_GATEWAY=sandbox` (no real charges). To enable live Stripe Checkout, set `PAYMENT_GATEWAY=stripe`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` in `.env`.
+
 ## App Icons
 
 Laravel-style isometric voxel icons live in `public/`:

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GuestPaymentController;
 use Illuminate\Support\Facades\Route;
 
 $pages = [
@@ -10,12 +11,21 @@ $pages = [
     '/cherry-blossom-live' => 'cherry-blossom-live',
     '/creator-updates' => 'creator-updates',
     '/gaming-area' => 'gaming-area',
+    '/guest-payment' => 'guest-payment',
     '/guest-registration' => 'guest-registration',
     '/modpacks-shaders' => 'modpacks-shaders',
     '/skin-studio' => 'skin-studio',
     '/user-profile' => 'user-profile',
     '/weather-time' => 'weather-time',
 ];
+
+Route::prefix('api/guest/payment')->group(function () {
+    Route::get('/plan', [GuestPaymentController::class, 'plan']);
+    Route::post('/checkout', [GuestPaymentController::class, 'checkout']);
+    Route::post('/webhook', [GuestPaymentController::class, 'webhook']);
+    Route::get('/success', [GuestPaymentController::class, 'success']);
+    Route::get('/cancel', [GuestPaymentController::class, 'cancel']);
+});
 
 foreach ($pages as $uri => $filename) {
     Route::get($uri, function () use ($filename) {

@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Deployment script for VoxelRealms (Voxel Sandbox Gaming Platform) on Windows / Laragon.
 

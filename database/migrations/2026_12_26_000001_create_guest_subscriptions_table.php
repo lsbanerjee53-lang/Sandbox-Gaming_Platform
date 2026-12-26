@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Store guest trial & quarterly billing state (never store raw card data).
+     */
+    public function up(): void
+    {
+        Schema::create('guest_subscriptions', function (Blueprint $table) {
+            $table->id();
+            $table->string('guest_username', 32)->index();
+            $table->string('email', 190)->index();
+            $table->string('gateway', 32)->default('sandbox');
+            $table->string('plan_code', 64)->default('guest_quarterly_trial');
+            $table->string('provider_customer_id')->nullable()->index();
+            $table->string('provider_subscription_id')->nullable()->unique();
+            $table->string('provider_session_id')->nullable()->unique();
+            $table->string('status', 32)->default('trialing');
+            $table->unsignedInteger('trial_months')->default(8);
+            $table->unsignedInteger('amount_cents')->default(2000);
+            $table->string('currency', 3)->default('USD');
+            $table->unsignedInteger('interval_months')->default(3);
+            $table->timestamp('trial_starts_at')->nullable();
+            $table->timestamp('trial_ends_at')->nullable();
+            $table->timestamp('next_billing_at')->nullable();
+            $table->timestamp('canceled_at')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('guest_subscriptions');
+    }
+};

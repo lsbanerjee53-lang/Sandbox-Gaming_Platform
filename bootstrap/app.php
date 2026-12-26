@@ -23,6 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
         if (! empty($trustedProxies)) {
             $middleware->trustProxies(at: $trustedProxies);
         }
+
+        // Stripe webhooks are authenticated via Stripe-Signature HMAC, not session CSRF.
+        $middleware->validateCsrfTokens(except: [
+            'api/guest/payment/webhook',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
