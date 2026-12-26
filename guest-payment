@@ -70,6 +70,10 @@
           </div>
         </div>
 
+        <div class="p-gutter-sm bg-dark-primary-container/25 border-2 border-dark-primary/70 rounded font-body text-body-sm text-dark-on-surface">
+          <strong class="text-dark-primary">Creator Access:</strong> The creator (Sourit Banerjee) is <strong>always free ($0.00 forever)</strong> — exempt from the $20.00 quarterly fee and the $45.00 late fine.
+        </div>
+
         <div class="p-gutter-sm bg-dark-error-container/20 border-2 border-dark-error/60 rounded font-body text-body-sm text-dark-on-surface">
           <strong class="text-dark-error">Late-payment policy:</strong> Guests who do not pay after the 8-month free trial ends will incur a <strong class="text-dark-error">$45.00 fine</strong> (total overdue: $20.00 + $45.00 = $65.00).
         </div>

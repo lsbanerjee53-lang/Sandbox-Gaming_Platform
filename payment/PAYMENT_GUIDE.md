@@ -6,7 +6,8 @@ All payment rules and helpers are grouped here for quick reference, while the li
 
 | Stage | Timing | Amount |
 | --- | --- | --- |
-| Free Trial | First **8 months** | **$0.00** due today |
+| Creator Account | Always (Sourit Banerjee) | **$0.00 forever** (exempt from fee & fine) |
+| Free Trial (Guests) | First **8 months** | **$0.00** due today |
 | Recurring Fee | After 8 months, **every 3 months** | **$20.00 USD** |
 | Late-Payment Fine | Unpaid after 8 months | **+$45.00 USD** |
 | Total If Overdue | Quarterly fee + late fine | **$65.00 USD** |

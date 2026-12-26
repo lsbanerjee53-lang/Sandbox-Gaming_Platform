@@ -20,6 +20,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Creator Always-Free Exemption
+    |--------------------------------------------------------------------------
+    |
+    | The platform creator is always free ($0.00 forever) and exempt from both
+    | the $20.00 quarterly fee and the $45.00 late-payment fine.
+    | IMPORTANT: In production, enforce creator exemptions using authenticated
+    | account identity/roles (never trust an unauthenticated form field alone).
+    |
+    */
+    'creator' => [
+        'name' => env('APP_AUTHOR', 'Sourit Banerjee'),
+        'always_free' => true,
+        'exempt_usernames' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('PAYMENT_CREATOR_EXEMPT_USERNAMES', ''))
+        ))),
+        'exempt_emails' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('PAYMENT_CREATOR_EXEMPT_EMAILS', ''))
+        ))),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Guest Subscription Plan
     |--------------------------------------------------------------------------
     |

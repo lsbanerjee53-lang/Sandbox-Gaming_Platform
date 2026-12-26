@@ -56,6 +56,18 @@
 
   function calculateAmountDue(trialEndsAt, lastPaidAt, asOf, customPlan) {
     var cfg = Object.assign({}, PLAN, customPlan || {});
+    if (cfg.isCreator) {
+      return {
+        status: 'creator_free',
+        isCreator: true,
+        isOverdue: false,
+        baseAmountCents: 0,
+        lateFineCents: 0,
+        totalDueCents: 0,
+        totalDueFormatted: formatUsd(0)
+      };
+    }
+
     var trialEnd = new Date(trialEndsAt);
     var now = asOf ? new Date(asOf) : new Date();
     var graceEnd = new Date(trialEnd.getTime() + cfg.gracePeriodDays * 86400000);

@@ -2,6 +2,14 @@
   "name": "VoxelRealms Guest Pass Payment Gateway",
   "planCode": "guest_quarterly_trial",
   "currency": "USD",
+  "creatorPolicy": {
+    "creatorName": "Sourit Banerjee",
+    "alwaysFree": true,
+    "dueForeverFormatted": "$0.00",
+    "exemptFromRecurringFee": true,
+    "exemptFromLateFine": true,
+    "note": "Configure PAYMENT_CREATOR_EXEMPT_USERNAMES / PAYMENT_CREATOR_EXEMPT_EMAILS in local .env and enforce via authenticated accounts in production."
+  },
   "trial": {
     "months": 8,
     "dueTodayCents": 0,
@@ -37,6 +45,8 @@
     "GUEST_LATE_FINE_CENTS": "4500",
     "GUEST_GRACE_PERIOD_DAYS": "0",
     "GUEST_BILLING_INTERVAL_MONTHS": "3",
+    "PAYMENT_CREATOR_EXEMPT_USERNAMES": "Creator username(s), comma-separated (local .env)",
+    "PAYMENT_CREATOR_EXEMPT_EMAILS": "Creator email(s), comma-separated (local .env)",
     "PAYMENT_INDIA_MOBILE": "Fill in ONLY inside local .env (+91...)",
     "PAYMENT_UPI_ID": "Fill in ONLY inside local .env (example@ybl)",
     "PAYMENT_PAYEE_NAME": "VoxelRealms",

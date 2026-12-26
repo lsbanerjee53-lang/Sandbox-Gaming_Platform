@@ -10,6 +10,44 @@ use RuntimeException;
 class GuestPaymentGateway
 {
     /**
+     * Return creator always-free policy (never exposes configured private emails).
+     */
+    public function getCreatorPolicy(): array
+    {
+        return [
+            'creator_name' => (string) config('payment.creator.name', 'Sourit Banerjee'),
+            'always_free' => (bool) config('payment.creator.always_free', true),
+            'exempt_from_recurring_fee' => true,
+            'exempt_from_late_fine' => true,
+            'summary' => 'Creator accounts are always free ($0.00 forever) and exempt from all quarterly fees and late fines.',
+        ];
+    }
+
+    /**
+     * Check whether a username/email matches the configured creator exemption list.
+     * NOTE: Call this only with authenticated identity once login/auth is enabled.
+     */
+    public function isCreatorExempt(string $username, ?string $email = null): bool
+    {
+        if (! (bool) config('payment.creator.always_free', true)) {
+            return false;
+        }
+
+        $exemptUsernames = array_map('strtolower', (array) config('payment.creator.exempt_usernames', []));
+        $exemptEmails = array_map('strtolower', (array) config('payment.creator.exempt_emails', []));
+
+        if ($username !== '' && in_array(strtolower(trim($username)), $exemptUsernames, true)) {
+            return true;
+        }
+
+        if ($email !== null && $email !== '' && in_array(strtolower(trim($email)), $exemptEmails, true)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Return the configured guest subscription plan.
      * Default: 8-month free trial, then $20.00 USD every 3 months.
      * Unpaid after 8 months: $45.00 USD late-payment fine ($65.00 total overdue).
@@ -127,9 +165,23 @@ class GuestPaymentGateway
     public function calculateAmountDue(
         DateTimeImmutable $trialEndsAt,
         ?DateTimeImmutable $lastPaidAt = null,
-        ?DateTimeImmutable $asOf = null
+        ?DateTimeImmutable $asOf = null,
+        bool $isCreator = false
     ): array {
         $plan = $this->getGuestPlan();
+        if ($isCreator && (bool) config('payment.creator.always_free', true)) {
+            return [
+                'status' => 'creator_free',
+                'is_creator' => true,
+                'is_overdue' => false,
+                'base_amount_cents' => 0,
+                'late_fine_cents' => 0,
+                'total_due_cents' => 0,
+                'total_due_formatted' => $this->formatMoney(0, $plan['currency']),
+                'currency' => $plan['currency'],
+            ];
+        }
+
         $utc = new DateTimeZone('UTC');
         $trialEnd = $trialEndsAt->setTimezone($utc);
         $now = ($asOf ?? new DateTimeImmutable('now', $utc))->setTimezone($utc);
@@ -187,6 +239,22 @@ class GuestPaymentGateway
         $plan = $this->getGuestPlan();
         $schedule = $this->calculateSchedule();
         $indiaUpi = $this->getIndianPaymentInfo();
+
+        if ($this->isCreatorExempt($guestUsername, $email)) {
+            return [
+                'mode' => 'creator_exempt',
+                'session_id' => 'creator_free_'.bin2hex(random_bytes(8)),
+                'status' => 'creator_exempt_free',
+                'is_creator' => true,
+                'checkout_url' => null,
+                'total_due_cents' => 0,
+                'total_due_formatted' => $this->formatMoney(0, $plan['currency']),
+                'message' => 'Creator account is always free ($0.00 forever) — exempt from the $20.00 quarterly fee and $45.00 late fine. Enforce via login authentication in production.',
+                'guest_username' => $guestUsername,
+                'email' => $email,
+                'creator_policy' => $this->getCreatorPolicy(),
+            ];
+        }
 
         if ($gateway === 'sandbox') {
             return [

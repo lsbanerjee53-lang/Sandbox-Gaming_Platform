@@ -22,6 +22,7 @@ class GuestPaymentController extends Controller
     {
         return response()->json([
             'gateway' => (string) config('payment.default', 'sandbox'),
+            'creator_policy' => $this->gateway->getCreatorPolicy(),
             'plan' => $this->gateway->getGuestPlan(),
             'schedule' => $this->gateway->calculateSchedule(),
             'india_upi' => $this->gateway->getIndianPaymentInfo(),

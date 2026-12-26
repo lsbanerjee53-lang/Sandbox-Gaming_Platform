@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('email', 190)->index();
             $table->string('payer_phone', 20)->nullable()->index();
             $table->string('gateway', 32)->default('sandbox');
+            $table->boolean('is_creator')->default(false)->index();
             $table->string('plan_code', 64)->default('guest_quarterly_trial');
             $table->string('provider_customer_id')->nullable()->index();
             $table->string('provider_subscription_id')->nullable()->unique();
