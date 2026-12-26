@@ -16,7 +16,7 @@ class GuestPaymentController extends Controller
     }
 
     /**
-     * Return guest plan pricing and trial/billing dates.
+     * Return guest plan pricing, late-fine rules, trial/billing dates, and Indian UPI info.
      */
     public function plan(): JsonResponse
     {
@@ -24,6 +24,7 @@ class GuestPaymentController extends Controller
             'gateway' => (string) config('payment.default', 'sandbox'),
             'plan' => $this->gateway->getGuestPlan(),
             'schedule' => $this->gateway->calculateSchedule(),
+            'india_upi' => $this->gateway->getIndianPaymentInfo(),
         ]);
     }
 
@@ -35,13 +36,15 @@ class GuestPaymentController extends Controller
         $validated = $request->validate([
             'username' => ['required', 'string', 'min:3', 'max:32', 'regex:/^[A-Za-z0-9_]+$/'],
             'email' => ['required', 'email:rfc', 'max:190'],
+            'payer_phone' => ['nullable', 'string', 'max:20', 'regex:/^\+?[0-9\s-]{10,20}$/'],
             'accept_terms' => ['required', 'accepted'],
         ]);
 
         try {
             $session = $this->gateway->createGuestCheckoutSession(
                 $validated['username'],
-                $validated['email']
+                $validated['email'],
+                $validated['payer_phone'] ?? null
             );
         } catch (RuntimeException $e) {
             Log::warning('Guest checkout session error', ['error' => $e->getMessage()]);

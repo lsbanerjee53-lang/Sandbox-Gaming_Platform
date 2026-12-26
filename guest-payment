@@ -41,13 +41,13 @@
           <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary rounded-sm font-mono text-mono-sm font-semibold">
             8 MONTHS FREE
           </span>
-          <span class="font-mono text-mono-sm text-dark-on-surface-variant">USD</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">USD / UPI</span>
         </div>
 
         <div>
           <h1 class="font-headline text-headline-md text-dark-on-surface">Guest Pass</h1>
           <p class="font-body text-body-md text-dark-on-surface-variant mt-1">
-            Start free for 8 full months. After the trial ends, billing is automatically <strong class="text-dark-on-surface">$20.00 every 3 months</strong>.
+            Start free for 8 full months. After the trial ends, pay <strong class="text-dark-on-surface">$20.00 every 3 months</strong>.
           </p>
         </div>
 
@@ -60,6 +60,18 @@
             <span class="font-label text-label-md text-dark-on-surface-variant">After 8 months</span>
             <span class="font-mono text-mono-md text-dark-on-surface">$20.00 / 3 mo</span>
           </div>
+          <div class="flex items-baseline justify-between pt-gutter-xs border-t border-dark-outline-variant">
+            <span class="font-label text-label-md text-dark-error">Late fine (if unpaid)</span>
+            <span class="font-mono text-mono-md text-dark-error">+$45.00</span>
+          </div>
+          <div class="flex items-baseline justify-between pt-gutter-xs border-t border-dark-outline-variant">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Total if overdue</span>
+            <span class="font-mono text-mono-md text-dark-secondary">$65.00</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-sm bg-dark-error-container/20 border-2 border-dark-error/60 rounded font-body text-body-sm text-dark-on-surface">
+          <strong class="text-dark-error">Late-payment policy:</strong> Guests who do not pay after the 8-month free trial ends will incur a <strong class="text-dark-error">$45.00 fine</strong> (total overdue: $20.00 + $45.00 = $65.00).
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
@@ -73,6 +85,10 @@
               <span class="text-dark-secondary">1st charge ($20.00)</span>
               <span id="date-first-charge" class="text-dark-on-surface text-right">—</span>
             </li>
+            <li class="flex items-start justify-between gap-gutter-sm pb-gutter-xs border-b border-dark-outline-variant/60">
+              <span class="text-dark-error">Fine if unpaid ($45.00)</span>
+              <span id="date-fine-after" class="text-dark-on-surface text-right">—</span>
+            </li>
             <li class="flex items-start justify-between gap-gutter-sm">
               <span class="text-dark-on-surface-variant">2nd charge ($20.00)</span>
               <span id="date-second-charge" class="text-dark-on-surface text-right">—</span>
@@ -81,17 +97,33 @@
         </div>
 
         <p class="font-body text-body-sm text-dark-on-surface-variant">
-          Cancel anytime before <span id="date-cancel-by" class="text-dark-on-surface font-medium">the trial end date</span> to avoid the first $20.00 charge.
+          Cancel anytime before <span id="date-cancel-by" class="text-dark-on-surface font-medium">the trial end date</span> to avoid both the $20.00 fee and the $45.00 late fine.
         </p>
       </section>
 
-      <!-- Guest Checkout Form -->
+      <!-- Guest Checkout & Indian UPI Payment Box -->
       <section class="lg:col-span-3 bg-dark-surface-container-lowest border-2 border-dark-outline-variant border-b-4 rounded p-gutter-lg flex flex-col gap-gutter-md">
         <div>
           <h2 class="font-headline text-headline-sm text-dark-on-surface">Activate Guest Free Trial</h2>
           <p class="font-body text-body-sm text-dark-on-surface-variant mt-1">
-            Card details are never entered on this page — live payments redirect to Stripe's hosted PCI-compliant Checkout.
+            Pay via the owner's configured Indian phone number / UPI ID after the trial (or Stripe hosted Checkout when enabled). Card numbers are never collected on this page.
           </p>
+        </div>
+
+        <div id="india-upi-box" class="p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-dark-primary flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">phone_android</span>
+              Indian Mobile / UPI Payment Destination
+            </span>
+            <span id="upi-status-badge" class="font-mono text-mono-sm text-dark-on-surface-variant">Checking .env...</span>
+          </div>
+          <p id="upi-destination-text" class="font-mono text-mono-sm text-dark-on-surface-variant">
+            Set PAYMENT_INDIA_MOBILE and PAYMENT_UPI_ID in your local .env file (never commit your personal phone number to GitHub).
+          </p>
+          <a id="upi-pay-link" hidden href="#" class="mt-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-dark-secondary text-dark-on-secondary border-2 border-dark-on-surface rounded font-label text-label-md hover:opacity-90">
+            Open UPI App
+          </a>
         </div>
 
         <form id="guest-payment-form" class="flex flex-col gap-gutter-md">
@@ -107,10 +139,16 @@
               class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:ring-0">
           </div>
 
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="payer-phone" class="font-label text-label-md text-dark-on-surface">Your Phone / UPI Number (Optional)</label>
+            <input id="payer-phone" name="payer_phone" type="tel" maxlength="20" placeholder="+91 XXXXX XXXXX"
+              class="w-full px-gutter-md py-gutter-sm bg-dark-surface-container-low border-2 border-dark-outline-variant rounded text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:ring-0">
+          </div>
+
           <label class="flex items-start gap-gutter-sm p-gutter-md bg-dark-surface-container-low border-2 border-dark-outline-variant rounded cursor-pointer">
             <input id="accept-terms" name="accept_terms" type="checkbox" required class="mt-1 rounded-sm border-dark-outline text-dark-primary focus:ring-dark-primary bg-dark-surface">
             <span class="font-body text-body-sm text-dark-on-surface">
-              I agree to start an <strong>8-month free trial ($0.00 due today)</strong>, after which I will be billed <strong>$20.00 USD every 3 months</strong> until I cancel.
+              I agree to start an <strong>8-month free trial ($0.00 due today)</strong>, followed by <strong>$20.00 USD every 3 months</strong>. I understand that if I do not pay after the 8-month trial ends (and do not cancel beforehand), a <strong>$45.00 late-payment fine</strong> applies ($65.00 total due).
             </span>
           </label>
 
@@ -152,6 +190,7 @@
       var secondCharge = addMonthsSafe(trialEnd, 3);
       document.getElementById('date-today').textContent = fmtDate(now) + ' ($0.00)';
       document.getElementById('date-first-charge').textContent = fmtDate(trialEnd);
+      document.getElementById('date-fine-after').textContent = 'After ' + fmtDate(trialEnd);
       document.getElementById('date-second-charge').textContent = fmtDate(secondCharge);
       document.getElementById('date-cancel-by').textContent = fmtDate(trialEnd);
 
@@ -169,15 +208,35 @@
 
       var resultBox = document.getElementById('checkout-result');
       var modeBadge = document.getElementById('gateway-mode');
+      var upiBadge = document.getElementById('upi-status-badge');
+      var upiText = document.getElementById('upi-destination-text');
+      var upiLink = document.getElementById('upi-pay-link');
 
       fetch('/api/guest/payment/plan', { headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
-          if (data && data.gateway) {
+          if (!data) return;
+          if (data.gateway) {
             modeBadge.textContent = data.gateway;
           }
+          if (data.india_upi && data.india_upi.configured) {
+            upiBadge.textContent = 'Configured';
+            upiBadge.className = 'font-mono text-mono-sm text-dark-primary';
+            var parts = [];
+            if (data.india_upi.mobile) parts.push('Number: ' + data.india_upi.mobile);
+            if (data.india_upi.upi_id) parts.push('UPI ID: ' + data.india_upi.upi_id);
+            upiText.textContent = (data.india_upi.payee_name || 'VoxelRealms') + ' — ' + parts.join(' | ');
+            if (data.india_upi.upi_deep_link && data.india_upi.upi_deep_link.indexOf('upi://pay?') === 0) {
+              upiLink.href = data.india_upi.upi_deep_link;
+              upiLink.hidden = false;
+            }
+          } else {
+            upiBadge.textContent = 'Not set in .env';
+          }
         })
-        .catch(function () { /* Static preview fallback */ });
+        .catch(function () {
+          upiBadge.textContent = 'Backend offline';
+        });
 
       document.getElementById('guest-payment-form').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -189,6 +248,7 @@
         var payload = {
           username: document.getElementById('guest-username').value.trim(),
           email: document.getElementById('guest-email').value.trim(),
+          payer_phone: document.getElementById('payer-phone').value.trim() || null,
           accept_terms: document.getElementById('accept-terms').checked
         };
 
@@ -224,14 +284,14 @@
             }
             resultBox.className = 'p-gutter-md bg-dark-surface-container-low border-2 border-dark-primary rounded font-body text-body-sm text-dark-on-surface';
             resultBox.textContent =
-              'Sandbox session ' + (res.body.session_id || '') + ': ' +
-              (res.body.message || 'Trial scheduled: 8 months free, then $20.00 every 3 months.');
+              'Session ' + (res.body.session_id || '') + ': ' +
+              (res.body.message || 'Trial scheduled: 8 months free, then $20.00 every 3 months ($45.00 late fine if unpaid).');
           })
           .catch(function () {
             resultBox.className = 'p-gutter-md bg-dark-surface-container-low border-2 border-dark-secondary rounded font-body text-body-sm text-dark-on-surface';
             resultBox.textContent =
-              'Preview only (Laravel backend not running yet). Plan configured: 8-month free trial ($0.00 today), then $20.00 every 3 months starting ' +
-              fmtDate(trialEnd) + '.';
+              'Preview only (Laravel backend not running yet). Plan: 8-month free trial ($0.00 today), then $20.00 every 3 months starting ' +
+              fmtDate(trialEnd) + '. Unpaid after 8 months: +$45.00 late fine ($65.00 total due).';
           })
           .finally(function () {
             btn.disabled = false;

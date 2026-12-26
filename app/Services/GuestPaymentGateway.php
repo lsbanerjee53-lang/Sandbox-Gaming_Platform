@@ -12,6 +12,7 @@ class GuestPaymentGateway
     /**
      * Return the configured guest subscription plan.
      * Default: 8-month free trial, then $20.00 USD every 3 months.
+     * Unpaid after 8 months: $45.00 USD late-payment fine ($65.00 total overdue).
      */
     public function getGuestPlan(): array
     {
@@ -19,6 +20,8 @@ class GuestPaymentGateway
 
         $trialMonths = max(0, (int) ($cfg['trial_months'] ?? 8));
         $amountCents = max(100, (int) ($cfg['amount_cents'] ?? 2000));
+        $lateFineCents = max(0, (int) ($cfg['late_fine_cents'] ?? 4500));
+        $gracePeriodDays = max(0, (int) ($cfg['grace_period_days'] ?? 0));
         $currency = strtoupper((string) ($cfg['currency'] ?? 'USD'));
         $interval = (string) ($cfg['interval'] ?? 'month');
         $intervalCount = max(1, (int) ($cfg['interval_count'] ?? 3));
@@ -30,16 +33,61 @@ class GuestPaymentGateway
             'due_today_cents' => 0,
             'amount_cents' => $amountCents,
             'amount_formatted' => $this->formatMoney($amountCents, $currency),
+            'late_fine_cents' => $lateFineCents,
+            'late_fine_formatted' => $this->formatMoney($lateFineCents, $currency),
+            'grace_period_days' => $gracePeriodDays,
+            'total_if_overdue_cents' => $amountCents + $lateFineCents,
+            'total_if_overdue_formatted' => $this->formatMoney($amountCents + $lateFineCents, $currency),
             'currency' => $currency,
             'interval' => $interval,
             'interval_count' => $intervalCount,
             'summary' => sprintf(
-                '%d-month free trial ($0.00 due today), then %s every %d months.',
+                '%d-month free trial ($0.00 due today), then %s every %d months. Unpaid accounts after %d months incur a %s late fine (%s total due).',
                 $trialMonths,
                 $this->formatMoney($amountCents, $currency),
-                $intervalCount
+                $intervalCount,
+                $trialMonths,
+                $this->formatMoney($lateFineCents, $currency),
+                $this->formatMoney($amountCents + $lateFineCents, $currency)
             ),
             'cancel_anytime' => (bool) ($cfg['cancel_anytime'] ?? true),
+        ];
+    }
+
+    /**
+     * Return Indian mobile number / UPI destination configured in .env.
+     */
+    public function getIndianPaymentInfo(): array
+    {
+        $cfg = config('payment.india_upi', []);
+        $mobile = trim((string) ($cfg['mobile'] ?? ''));
+        $upiId = trim((string) ($cfg['upi_id'] ?? ''));
+        $payeeName = trim((string) ($cfg['payee_name'] ?? 'VoxelRealms'));
+        $inrQuarterly = trim((string) ($cfg['inr_amount_quarterly'] ?? ''));
+        $inrLateFine = trim((string) ($cfg['inr_late_fine'] ?? ''));
+
+        $upiDeepLink = null;
+        if ($upiId !== '') {
+            $params = [
+                'pa' => $upiId,
+                'pn' => $payeeName !== '' ? $payeeName : 'VoxelRealms',
+                'cu' => 'INR',
+                'tn' => 'VoxelRealms Guest Pass',
+            ];
+            if ($inrQuarterly !== '' && is_numeric($inrQuarterly) && (float) $inrQuarterly > 0) {
+                $params['am'] = number_format((float) $inrQuarterly, 2, '.', '');
+            }
+            $upiDeepLink = 'upi://pay?'.http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+        }
+
+        return [
+            'configured' => ($mobile !== '' || $upiId !== ''),
+            'mobile' => $mobile !== '' ? $mobile : null,
+            'upi_id' => $upiId !== '' ? $upiId : null,
+            'payee_name' => $payeeName !== '' ? $payeeName : 'VoxelRealms',
+            'inr_amount_quarterly' => $inrQuarterly !== '' ? $inrQuarterly : null,
+            'inr_late_fine' => $inrLateFine !== '' ? $inrLateFine : null,
+            'upi_deep_link' => $upiDeepLink,
         ];
     }
 
@@ -53,6 +101,9 @@ class GuestPaymentGateway
             ->setTimezone(new DateTimeZone('UTC'));
 
         $trialEndsAt = $this->addMonthsSafe($start, $plan['trial_months']);
+        $fineStartsAt = $plan['grace_period_days'] > 0
+            ? $trialEndsAt->modify('+'.$plan['grace_period_days'].' days')
+            : $trialEndsAt;
         $secondChargeAt = $this->addMonthsSafe($trialEndsAt, $plan['interval_count']);
 
         return [
@@ -60,21 +111,82 @@ class GuestPaymentGateway
             'trial_ends_at' => $trialEndsAt->format(DATE_ATOM),
             'trial_end_unix' => $trialEndsAt->getTimestamp(),
             'first_charge_at' => $trialEndsAt->format(DATE_ATOM),
+            'fine_applies_after' => $fineStartsAt->format(DATE_ATOM),
             'second_charge_at' => $secondChargeAt->format(DATE_ATOM),
             'due_today' => $this->formatMoney(0, $plan['currency']),
             'recurring_amount' => $plan['amount_formatted'],
+            'late_fine_amount' => $plan['late_fine_formatted'],
+            'total_if_overdue' => $plan['total_if_overdue_formatted'],
             'billing_every_months' => $plan['interval_count'],
         ];
     }
 
     /**
-     * Create a guest checkout session for the 8-month free trial + $20 / 3-month plan.
+     * Calculate whether a guest owes $0 (trial/paid), $20 (due), or $65 ($20 + $45 late fine).
      */
-    public function createGuestCheckoutSession(string $guestUsername, string $email): array
+    public function calculateAmountDue(
+        DateTimeImmutable $trialEndsAt,
+        ?DateTimeImmutable $lastPaidAt = null,
+        ?DateTimeImmutable $asOf = null
+    ): array {
+        $plan = $this->getGuestPlan();
+        $utc = new DateTimeZone('UTC');
+        $trialEnd = $trialEndsAt->setTimezone($utc);
+        $now = ($asOf ?? new DateTimeImmutable('now', $utc))->setTimezone($utc);
+        $graceEnd = $plan['grace_period_days'] > 0
+            ? $trialEnd->modify('+'.$plan['grace_period_days'].' days')
+            : $trialEnd;
+
+        if ($lastPaidAt !== null && $lastPaidAt->setTimezone($utc) >= $trialEnd) {
+            return [
+                'status' => 'paid',
+                'is_overdue' => false,
+                'base_amount_cents' => 0,
+                'late_fine_cents' => 0,
+                'total_due_cents' => 0,
+                'total_due_formatted' => $this->formatMoney(0, $plan['currency']),
+                'currency' => $plan['currency'],
+            ];
+        }
+
+        if ($now <= $trialEnd) {
+            return [
+                'status' => 'trialing',
+                'is_overdue' => false,
+                'base_amount_cents' => 0,
+                'late_fine_cents' => 0,
+                'total_due_cents' => 0,
+                'total_due_formatted' => $this->formatMoney(0, $plan['currency']),
+                'currency' => $plan['currency'],
+            ];
+        }
+
+        $applyFine = $now > $graceEnd;
+        $base = $plan['amount_cents'];
+        $fine = $applyFine ? $plan['late_fine_cents'] : 0;
+        $total = $base + $fine;
+
+        return [
+            'status' => $applyFine ? 'overdue' : 'payment_due',
+            'is_overdue' => $applyFine,
+            'base_amount_cents' => $base,
+            'late_fine_cents' => $fine,
+            'total_due_cents' => $total,
+            'total_due_formatted' => $this->formatMoney($total, $plan['currency']),
+            'currency' => $plan['currency'],
+            'fine_applies_after' => $graceEnd->format(DATE_ATOM),
+        ];
+    }
+
+    /**
+     * Create a guest checkout session for the 8-month free trial + $20 / 3-month plan (+ $45 late fine).
+     */
+    public function createGuestCheckoutSession(string $guestUsername, string $email, ?string $payerPhone = null): array
     {
         $gateway = strtolower((string) config('payment.default', 'sandbox'));
         $plan = $this->getGuestPlan();
         $schedule = $this->calculateSchedule();
+        $indiaUpi = $this->getIndianPaymentInfo();
 
         if ($gateway === 'sandbox') {
             return [
@@ -82,9 +194,42 @@ class GuestPaymentGateway
                 'session_id' => 'cs_sandbox_'.bin2hex(random_bytes(12)),
                 'status' => 'trial_scheduled_simulated',
                 'checkout_url' => null,
-                'message' => 'Sandbox mode active: no real charge was made and no payment card was collected. Set PAYMENT_GATEWAY=stripe and STRIPE_SECRET_KEY in .env to enable live Stripe Checkout.',
+                'message' => 'Sandbox mode active: no real charge was made. After 8 months, unpaid accounts incur a '.$plan['late_fine_formatted'].' fine ('.$plan['total_if_overdue_formatted'].' total due). Set PAYMENT_GATEWAY=upi (with PAYMENT_INDIA_MOBILE / PAYMENT_UPI_ID) or PAYMENT_GATEWAY=stripe in .env.',
                 'guest_username' => $guestUsername,
                 'email' => $email,
+                'payer_phone' => $payerPhone,
+                'india_upi' => $indiaUpi,
+                'plan' => $plan,
+                'schedule' => $schedule,
+            ];
+        }
+
+        if ($gateway === 'upi') {
+            if (! $indiaUpi['configured']) {
+                throw new RuntimeException('Indian payment number / UPI ID is not configured. Set PAYMENT_INDIA_MOBILE and PAYMENT_UPI_ID in your local .env file.');
+            }
+
+            $destination = $indiaUpi['upi_id'] ?: $indiaUpi['mobile'];
+
+            return [
+                'mode' => 'upi',
+                'session_id' => 'upi_ref_'.bin2hex(random_bytes(8)),
+                'status' => 'trial_scheduled_upi_manual',
+                'checkout_url' => null,
+                'message' => sprintf(
+                    '8-month free trial scheduled ($0.00 due today). Pay %s every %d months to Indian payment destination %s starting %s. Unpaid accounts after %d months incur a %s late fine (%s total due). Save your UPI UTR/transaction ID for verification.',
+                    $plan['amount_formatted'],
+                    $plan['interval_count'],
+                    $destination,
+                    substr($schedule['first_charge_at'], 0, 10),
+                    $plan['trial_months'],
+                    $plan['late_fine_formatted'],
+                    $plan['total_if_overdue_formatted']
+                ),
+                'guest_username' => $guestUsername,
+                'email' => $email,
+                'payer_phone' => $payerPhone,
+                'india_upi' => $indiaUpi,
                 'plan' => $plan,
                 'schedule' => $schedule,
             ];
@@ -96,7 +241,7 @@ class GuestPaymentGateway
 
         $secretKey = (string) config('payment.stripe.secret_key', '');
         if ($secretKey === '') {
-            throw new RuntimeException('STRIPE_SECRET_KEY is missing. Add it to .env or switch PAYMENT_GATEWAY=sandbox.');
+            throw new RuntimeException('STRIPE_SECRET_KEY is missing. Add it to .env or switch PAYMENT_GATEWAY=upi or sandbox.');
         }
 
         $apiBase = rtrim((string) config('payment.stripe.api_base', 'https://api.stripe.com'), '/');
@@ -122,6 +267,7 @@ class GuestPaymentGateway
                 'plan_code' => $plan['code'],
                 'guest_username' => $guestUsername,
                 'trial_months' => (string) $plan['trial_months'],
+                'late_fine_cents' => (string) $plan['late_fine_cents'],
             ],
             'line_items' => [
                 [
@@ -150,6 +296,7 @@ class GuestPaymentGateway
                 'metadata' => [
                     'plan_code' => $plan['code'],
                     'guest_username' => $guestUsername,
+                    'late_fine_cents' => (string) $plan['late_fine_cents'],
                 ],
             ],
         ];
@@ -173,6 +320,7 @@ class GuestPaymentGateway
             'checkout_url' => (string) ($body['url'] ?? ''),
             'guest_username' => $guestUsername,
             'email' => $email,
+            'payer_phone' => $payerPhone,
             'plan' => $plan,
             'schedule' => $schedule,
         ];

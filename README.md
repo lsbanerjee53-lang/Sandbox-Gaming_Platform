@@ -34,15 +34,18 @@ It ensures runtime directories and `.env` exist, runs `composer install`, genera
 
 ## Guest Payment Gateway
 
-Guest subscriptions include an **8-month free trial ($0.00 due today)**, then **$20.00 USD billed every 3 months**:
+Guest subscriptions include an **8-month free trial ($0.00 due today)**, then **$20.00 USD billed every 3 months**. If unpaid after the 8-month trial ends, a **$45.00 USD late-payment fine** applies (**$65.00 total overdue**):
 
-- `guest-payment` — Guest Pass billing page & live billing schedule preview (`/guest-payment`)
-- `config/payment.php` — Gateway & plan settings (`trial_months: 8`, `amount_cents: 2000`, `interval_count: 3`)
-- `app/Services/GuestPaymentGateway.php` — Safe calendar-month trial scheduling, Stripe Checkout session builder, sandbox simulator, and HMAC webhook signature verification
+- `guest-payment` — Guest Pass billing page, live trial/fine schedule & Indian UPI destination (`/guest-payment`)
+- `config/payment.php` — Gateway & plan settings (`trial_months: 8`, `amount_cents: 2000`, `late_fine_cents: 4500`, `interval_count: 3`, `india_upi`)
+- `app/Services/GuestPaymentGateway.php` — Calendar-safe trial scheduling, `calculateAmountDue()` ($0 / $20 / $65), Indian UPI deep-link builder, Stripe Checkout builder, sandbox mode, and HMAC webhook verification
 - `app/Http/Controllers/GuestPaymentController.php` — `/api/guest/payment/{plan,checkout,webhook,success,cancel}` endpoints
-- `database/migrations/2026_12_26_000001_create_guest_subscriptions_table.php` — Schema for tracking trial & recurring billing status (no card numbers stored)
+- `routes/console.php` — `php artisan guest:apply-late-fines` command to mark unpaid accounts past 8 months as `overdue` with the `$45.00` fine
+- `database/migrations/2026_12_26_000001_create_guest_subscriptions_table.php` — Schema for trial, quarterly billing, Indian UPI reference, and late-fine tracking (no card numbers stored)
 
-Defaults to `PAYMENT_GATEWAY=sandbox` (no real charges). To enable live Stripe Checkout, set `PAYMENT_GATEWAY=stripe`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` in `.env`.
+Defaults to `PAYMENT_GATEWAY=sandbox` (no real charges):
+- **Indian mobile / UPI mode:** Set `PAYMENT_GATEWAY=upi`, `PAYMENT_INDIA_MOBILE`, and `PAYMENT_UPI_ID` inside your **local `.env`** (never commit your personal phone number to GitHub). Optionally set `GUEST_BILLING_AMOUNT_INR` and `GUEST_LATE_FINE_INR` for INR amounts. Note that plain UPI links are manual payments; automatic recurring debits (UPI AutoPay) require a gateway such as Razorpay, Cashfree, or PhonePe PG.
+- **Stripe Checkout mode:** Set `PAYMENT_GATEWAY=stripe`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` in `.env`.
 
 ## App Icons
 
